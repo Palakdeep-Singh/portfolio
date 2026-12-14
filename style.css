@@ -666,3 +666,166 @@ h2{background:none;color:var(--ink);-webkit-background-clip:initial;background-c
 .abtn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
 .abtn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.14)}
 .card:hover{transform:none}
+
+/* =====================================================================
+   v4: compact, professional scale (overrides the earlier large sizes)
+   ===================================================================== */
+:root{--w:1180px}
+body{font-size:16px;line-height:1.6}
+html{scroll-padding-top:72px}
+.wrap{padding-left:32px;padding-right:32px}
+.nav{height:60px}.nav-in{padding:0 32px}
+.nav nav{font-size:14px;gap:28px}.brand{font-size:18px}
+.pill{font-size:14px;padding:8px 18px}
+.nav nav{top:60px}
+
+.hero{min-height:auto;padding-top:128px;padding-bottom:64px;gap:48px}
+.badge{font-size:13px;padding:6px 14px;margin-bottom:22px}
+h1{font-size:clamp(40px,5.6vw,84px);letter-spacing:-.04em;min-height:2.1em}
+.role{font-size:clamp(18px,1.9vw,24px);margin-top:14px}
+.lede{font-size:clamp(16px,1.5vw,20px);max-width:600px;margin-top:14px}
+.cta{margin-top:28px}
+.btn{padding:12px 24px;font-size:15px}
+.hero-art{height:500px}
+.profile{width:340px;padding:28px 24px 22px;border-radius:26px}
+.avatar{width:92px;height:92px;font-size:32px;margin-bottom:14px}
+.profile h3{font-size:22px}.profile p{font-size:14px}
+.pmeta b{font-size:17px}
+.chip{padding:11px 15px;border-radius:15px}.chip b{font-size:17px}
+.chip.c1{left:-10px;top:50px}.chip.c2{right:-8px;bottom:40px}
+.static .hero{min-height:760px}
+
+.marquee{padding:22px 0}.track span{font-size:22px}.track{gap:36px}.track span::after{margin-left:36px}
+
+.snapshot{padding-top:48px}
+.block{padding-top:104px;padding-bottom:20px}
+.kicker{font-size:13px}
+h2{font-size:clamp(30px,4vw,54px);margin-bottom:36px;letter-spacing:-.035em}
+h2.big{font-size:clamp(30px,4.2vw,56px)}
+.about p{font-size:clamp(17px,1.6vw,21px);margin-bottom:16px}
+
+.bento{gap:16px}
+.tile{min-height:170px;padding:24px;border-radius:24px}
+.tile b{font-size:clamp(22px,2.2vw,32px);margin-top:20px}
+.tile small{font-size:13px}.tile span{font-size:11.5px}
+
+.grid{gap:18px}
+.card{padding:32px;min-height:300px;border-radius:28px}
+.card.feature{padding:44px;min-height:380px}
+.card.feature h3{font-size:clamp(30px,3.6vw,48px)}
+.card.feature p{font-size:clamp(16px,1.4vw,19px);max-width:760px}
+.card h3{font-size:26px}
+.card p{font-size:16px}
+.tags span{font-size:12px;padding:5px 12px}
+.abtn{font-size:14px;padding:9px 18px}
+
+.ach{gap:16px}
+.ach-card{padding:26px;min-height:220px;border-radius:24px}
+.ach-card h3{font-size:21px}.ach-card p{font-size:15px}.ach-card span{font-size:11.5px}
+.ach-card .go{font-size:13px}
+
+.facts{padding:28px;border-radius:26px}
+.facts dt{font-size:14px}.facts dd{font-size:15px}
+.about-grid.has-facts{gap:48px}
+.skills{gap:16px}
+.skill-row{padding:24px;border-radius:24px}
+.chipset span{font-size:15px;padding:8px 18px}
+.job h3{font-size:24px}.job h3 em{font-size:17px}.job ul{font-size:16px}.job .when{font-size:14px}
+.timeline{gap:36px}
+
+.numbers{gap:16px}
+.num{min-height:230px;padding:30px 28px;border-radius:26px}
+.num b{font-size:clamp(44px,4.6vw,72px)}
+.num strong{font-size:18px}.num span{font-size:13.5px}
+
+/* roadmap */
+.road{padding:100px 0 130px}
+.stop{min-height:260px;padding:18px 0}
+.stop.r .rcard{margin-left:76px}.stop.l .rcard{margin-right:76px}
+.rcard{padding:30px 32px 28px;border-radius:28px}
+.rkind{font-size:11.5px;padding:6px 13px}.rwhen{font-size:14px}
+.rcard h3{font-size:clamp(22px,2vw,30px);margin-bottom:10px}
+.rcard p.rtext{font-size:16px}
+.rstats{margin-top:18px;gap:10px}
+.rstats div{padding:13px 16px;border-radius:16px;flex:1 1 110px}
+.rstats b{font-size:clamp(18px,1.7vw,24px)}
+.rstats span{font-size:12.5px}
+.rpts{margin-top:18px;gap:9px}
+.rpts li{font-size:15px;padding-left:24px}
+.rpts li::before{width:9px;height:9px;top:.55em}
+.rtags{margin-top:18px}
+.ractions{margin-top:20px}
+.rbtn{font-size:14px;padding:10px 18px}
+.rmark{width:46px;height:46px;font-size:16px}
+.flag{width:50px;height:50px;background-size:25px 25px}
+.r-base{stroke-width:42}.r-inner{stroke-width:35}
+
+/* story sheet */
+.sheet{max-width:700px}
+.mhead{padding:70px 36px 24px}
+.mhead h3{font-size:clamp(26px,3.4vw,36px)}
+.mresult{font-size:16px}
+.mbody{padding:24px 36px 36px}
+.msum,.steps p,.mlist{font-size:15.5px}
+.mstats b{font-size:21px}
+
+footer{font-size:13px;padding:36px 24px 56px}
+.contact{padding-top:100px}
+
+/* chat assistant: always fits the screen */
+.fab{width:56px;height:56px;right:22px;bottom:22px}
+.chat{width:380px;height:min(540px,calc(100dvh - 110px));max-height:calc(100dvh - 110px);right:22px;bottom:88px;border-radius:22px;min-width:0}
+.chat-head{padding:14px 18px;flex:none}
+.chat-head strong{font-size:15px}.chat-head span{font-size:12px}
+.msgs{min-height:0;overflow-x:hidden;padding:14px;gap:8px}
+.m{font-size:14.5px;max-width:88%;overflow-wrap:anywhere;word-break:break-word}
+.chips{flex:none;padding:4px 14px 10px;max-width:100%}
+.chat-form{flex:none;padding:10px 12px;gap:8px}
+.chat-form input{min-width:0;font-size:16px;padding:10px 16px}
+.chat-form button{flex:none;width:40px;height:40px}
+
+@media(max-width:1100px){
+  .wrap{padding-left:28px;padding-right:28px}
+  .hero{padding-top:112px}.hero-art{height:auto;padding:20px 0}
+  .block{padding-top:84px}
+}
+@media(max-width:820px){
+  .wrap,.nav-in{padding-left:20px;padding-right:20px}
+  .block{padding-top:72px}
+  h2{margin-bottom:26px}
+  .stop.r .rcard,.stop.l .rcard{margin:0 0 0 58px}
+  .rcard{padding:20px 18px;border-radius:22px}
+  .rcard h3{font-size:20px}.rcard p.rtext{font-size:15px}
+  .rmark{width:40px;height:40px;font-size:14px}
+}
+@media(max-width:720px){
+  body{font-size:15.5px}
+  .hero{padding-top:92px;gap:6px}
+  h1{font-size:clamp(34px,10.4vw,48px);min-height:1.15em}
+  .tile{min-height:128px;padding:16px;border-radius:18px}
+  .tile b{font-size:20px;margin-top:10px}
+  .card,.card.feature{padding:22px;border-radius:22px}
+  .card h3,.card.feature h3{font-size:24px}
+  .card p,.card.feature p{font-size:15px}
+  .ach-card{padding:22px;min-height:0;border-radius:20px}
+  .num{min-height:140px;padding:18px 16px;border-radius:20px}
+  .num b{font-size:36px}.num strong{font-size:15px}.num span{font-size:12px}
+  .facts,.skill-row{padding:20px;border-radius:20px}
+  .chipset span{font-size:14px;padding:7px 14px}
+  /* assistant becomes a full-width bottom sheet on phones */
+  .chat{left:8px;right:8px;bottom:8px;width:auto;max-width:none;height:min(78dvh,620px);max-height:calc(100dvh - 16px);border-radius:20px}
+  .fab{right:14px;bottom:14px;width:52px;height:52px}
+}
+@media(max-width:420px){
+  body{font-size:15px}
+  .wrap,.nav-in{padding-left:14px;padding-right:14px}
+  .mhead{padding:64px 18px 18px}.mbody{padding:18px 18px 28px}
+}
+
+/* v4 fixes */
+h1{font-size:clamp(38px,4.6vw,66px);min-height:1.12em;white-space:nowrap}
+.caret{margin-left:.03em}
+.chat{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:1100px){h1{font-size:clamp(38px,8vw,64px)}}
+@media(max-width:720px){h1{font-size:clamp(30px,9.4vw,46px);min-height:1.12em}}
+html,body{max-width:100%;overflow-x:hidden}

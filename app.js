@@ -339,6 +339,7 @@ function setupChat(c) {
   const close = () => { chat.hidden = true; $("fab").hidden = false; };
   ["fab", "navAsk", "heroAsk"].forEach((id) => $(id).addEventListener("click", open));
   $("chatClose").addEventListener("click", close);
+  if (location.hash === "#chat") open();
 
   const add = (text, who) => {
     const d = document.createElement("div");
