@@ -1,0 +1,727 @@
+{
+  "name": "Palakdeep",
+  "role": "B.Tech Computer Science Student",
+  "badge": "IIIT Nagpur · Class of 2028",
+  "tagline": "Hackathon team lead and full-stack builder with a strong interest in ML and GenAI. Top 5 at India Innovates 2026.",
+  "location": "Nagpur, India",
+  "email": "palakdeep8055@gmail.com",
+  "availability": "Pre-final year B.Tech CSE student at IIIT Nagpur, expected graduation June 2028. Open to internship opportunities.",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/palakdeep-singh" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/palakdeep-singh" }
+  ],
+  "education": [
+    { "degree": "B.Tech in Computer Science and Engineering, CGPA 9.05 (current)", "school": "Indian Institute of Information Technology Nagpur (IIIT Nagpur)", "period": "2024 – June 2028" },
+    { "degree": "Senior Secondary, CBSE, 94.2%", "school": "CBSE Board", "period": "2023" },
+    { "degree": "Secondary, CBSE, 92.4%", "school": "CBSE Board", "period": "2021" }
+  ],
+  "highlights": [
+    { "label": "Institute", "value": "IIIT Nagpur", "sub": "Indian Institute of Information Technology Nagpur", "tint": "lavender" },
+    { "label": "CGPA", "value": "9.05", "sub": "B.Tech CSE, current", "tint": "sky" },
+    { "label": "Graduating", "value": "June 2028", "sub": "Pre-final year", "tint": "peach" },
+    { "label": "Hackathons", "value": "Top 5", "sub": "India Innovates 2026, among 1000+ teams", "tint": "mint" }
+  ],
+  "heroChips": [
+    { "value": "Top 5", "label": "India Innovates 2026" },
+    { "value": "1631", "label": "LeetCode rating" }
+  ],
+  "marquee": [
+    "C",
+    "C++",
+    "Java",
+    "Python",
+    "JavaScript",
+    "React",
+    "Flask",
+    "Machine Learning",
+    "Deep Learning",
+    "DSA",
+    "OOP",
+    "Git"
+  ],
+  "sections": [
+    {
+      "id": "projects",
+      "type": "projects",
+      "enabled": true,
+      "kicker": "Work",
+      "title": "Selected projects",
+      "items": [
+        {
+          "title": "NagarVaani",
+          "desc": "A civic administration platform for government officers (CM / DM / Department Heads), submitted to India Innovates 2026 at Bharat Mandapam, New Delhi. Features a CM dashboard with live WebRTC audio/video calls and auto-saved meeting notes, plus a dynamic org-hierarchy graph of the chain of command.",
+          "tags": ["React 18", "TypeScript", "Tailwind CSS", "WebRTC", "Web Audio API", "Vite"],
+          "link": "https://github.com/Palakdeep-Singh/NagarVaani_Web",
+          "tint": "lavender"
+        },
+        {
+          "title": "AutoML Platform (MLForge Studio)",
+          "desc": "An end-to-end AutoML platform covering data analysis, feature engineering, model training and evaluation. Automated preprocessing, cross-validation and model selection, served through a Flask REST API.",
+          "tags": ["Python", "Flask", "Scikit-learn"],
+          "link": "https://github.com/Palakdeep-Singh/Auto-ML",
+          "tint": "peach"
+        },
+        {
+          "title": "DSA & System Simulation",
+          "desc": "A real-time task scheduler simulating FCFS, Round Robin and Priority scheduling with waiting and turnaround analysis, plus a BFS/DFS graph traversal visualizer.",
+          "tags": ["C++", "OS Fundamentals", "Graph Theory"],
+          "link": "https://github.com/palakdeep-singh",
+          "tint": "mint"
+        }
+      ]
+    },
+    {
+      "id": "achievements",
+      "type": "cards",
+      "enabled": true,
+      "kicker": "Recognition",
+      "title": "Achievements",
+      "items": [
+        {
+          "title": "India Innovates 2026",
+          "detail": "Top 5 among 1000+ teams as Team Lead. Worked with Delhi government officials.",
+          "meta": "2026",
+          "tint": "lavender",
+          "details": {
+            "role": "Team Lead",
+            "result": "Top 5 among 1000+ teams",
+            "stats": [
+              { "value": "Top 5", "label": "Among 1000+ teams" },
+              { "value": "Team Lead", "label": "My role" },
+              { "value": "4", "label": "Components in the system" },
+              { "value": "New Delhi", "label": "Bharat Mandapam" }
+            ],
+            "summary": [
+              "India Innovates 2026 was organised by MCD × IIT Kharagpur and held at Bharat Mandapam, New Delhi. I led our team as Team Lead, and we finished in the Top 5 among more than 1000 teams.",
+              "Our entry, NagarVaani, is an administrative and citizen-grievance management platform for the Government of NCT of Delhi. It brings grievance handling, officer performance and live coordination between officials into one system. During the event I worked with Delhi government officials."
+            ],
+            "journey": [
+              { "when": "Feb 2026", "text": "Started building NagarVaani, a civic administration platform for government officers (CM, DM and Department Heads)." },
+              { "when": "Backend", "text": "Built an Express and Socket.IO backend API on a Supabase PostgreSQL database." },
+              { "when": "Admin client", "text": "Built the admin and nodal-agency client in React and Vite for managing grievances, municipal officers and public records." },
+              { "when": "CM dashboard", "text": "Built the Chief Minister's executive dashboard with live WebRTC calling, auto-saved meeting notes, an executive knowledge graph and SLA performance monitoring." },
+              { "when": "Event", "text": "Submitted to India Innovates 2026 at Bharat Mandapam, New Delhi, and worked with Delhi government officials." },
+              { "when": "Result", "text": "Finished in the Top 5 among 1000+ teams." }
+            ],
+            "sections": [
+              {
+                "heading": "What the platform does",
+                "bullets": [
+                  "Executive knowledge graph: an interactive, force-directed network of the CM Office, districts, wards, assigned officers and citizen complaints, built with a custom graph engine using Dijkstra-style adjacency",
+                  "Performance monitoring: automated district ranking and leaderboards based on SLA compliance, plus AI suggestions",
+                  "Digital file management: a mock MCD e-office workflow with routing, remarks and approval chains",
+                  "Integrated calling: an in-app WebRTC overlay for instant coordination between officials, with mic and camera controls",
+                  "Compliance: embedded model disclosures and safety notifications aligned with ECI / DOPT guidelines"
+                ]
+              },
+              {
+                "heading": "How it is built",
+                "bullets": [
+                  "Backend API: Express, Socket.IO and Supabase PostgreSQL",
+                  "Admin and nodal-agency client: React and Vite",
+                  "CM executive dashboard: React, Vite and Tailwind CSS",
+                  "Standalone calling system packaged as a separate module"
+                ]
+              }
+            ],
+            "highlights": ["Led the team as Team Lead", "Worked directly with Delhi government officials", "Top 5 among 1000+ teams"],
+            "tags": [
+              "React 18",
+              "TypeScript",
+              "Tailwind CSS",
+              "WebRTC",
+              "Web Audio API",
+              "Vite",
+              "Context API",
+              "Express",
+              "Socket.IO",
+              "Supabase"
+            ],
+            "link": {
+              "label": "View NagarVaani on GitHub",
+              "url": "https://github.com/Palakdeep-Singh/NagarVaani_Web"
+            }
+          }
+        },
+        {
+          "title": "IEEE GenAI Hackathon",
+          "detail": "Led a team of 5 to Round 3 out of 275 teams across 57 countries.",
+          "meta": "2026",
+          "tint": "sky",
+          "details": {
+            "role": "Research Team Lead",
+            "result": "Round 3 of 275 teams from 57 countries",
+            "stats": [
+              { "value": "Round 3", "label": "Reached" },
+              { "value": "275", "label": "Teams" },
+              { "value": "57", "label": "Countries" },
+              { "value": "5", "label": "Team size" }
+            ],
+            "summary": [
+              "The IEEE GenAI Hackathon was an international GenAI research project that ran from March to May 2026. I was the Research Team Lead and led a team of 5.",
+              "I coordinated the team's efforts and contributed to problem formulation, research methodology, technical analysis, documentation and the research paper. We presented our work across multiple stages of the hackathon and advanced to Round 3, selected among 275 teams from 57 countries."
+            ],
+            "journey": [
+              { "when": "Mar 2026", "text": "Started the international GenAI research project as Research Team Lead, with a team of 5." },
+              { "when": "Mar – May 2026", "text": "Worked on problem formulation, research methodology, technical analysis and documentation, and prepared the research paper." },
+              { "when": "Multiple stages", "text": "Presented the work across several stages of the IEEE GenAI Hackathon." },
+              { "when": "Result", "text": "Advanced to Round 3, selected among 275 teams across 57 countries." }
+            ],
+            "highlights": [
+              "Led and coordinated a team of 5 on an international research project",
+              "Contributed to research methodology, technical analysis and the research paper"
+            ],
+            "tags": ["Generative AI", "Research", "Team leadership"]
+          }
+        },
+        {
+          "title": "Adobe Hackathon",
+          "detail": "Qualified for Round 2 among 3 lakh+ students nationwide.",
+          "meta": "2026",
+          "tint": "peach",
+          "details": {
+            "result": "Qualified for Round 2",
+            "stats": [
+              { "value": "Round 2", "label": "Qualified" },
+              { "value": "3 lakh+", "label": "Students nationwide" }
+            ],
+            "summary": [
+              "I qualified for Round 2 of the Adobe Hackathon, which drew more than 3 lakh students from across the country."
+            ],
+            "journey": [
+              { "when": "2026", "text": "Took part in the Adobe Hackathon among 3 lakh+ students nationwide." },
+              { "when": "Result", "text": "Qualified for Round 2." }
+            ]
+          }
+        },
+        {
+          "title": "Flipkart Grid 9.0",
+          "detail": "Cleared the coding rounds and reached Round 3 of the engineering challenge.",
+          "meta": "2026",
+          "tint": "mint",
+          "details": {
+            "result": "Reached Round 3",
+            "stats": [
+              { "value": "Round 3", "label": "Reached" },
+              { "value": "Coding", "label": "Algorithmic problem solving" }
+            ],
+            "summary": [
+              "Flipkart Grid 9.0 is Flipkart's engineering challenge for students. It starts with coding questions that test algorithmic problem solving, and I advanced through the rounds to reach Round 3."
+            ],
+            "journey": [
+              { "when": "Round 1", "text": "Solved the coding questions in the online round, which are algorithmic problem-solving problems." },
+              { "when": "Next round", "text": "Qualified and moved on to the following round of the engineering challenge." },
+              { "when": "Result", "text": "Reached Round 3 of Flipkart Grid 9.0." }
+            ],
+            "sections": [
+              {
+                "heading": "What the coding rounds test",
+                "bullets": [
+                  "Data structures and algorithms",
+                  "Writing correct and efficient code",
+                  "Breaking a problem down into smaller steps"
+                ]
+              }
+            ],
+            "tags": ["Coding questions", "DSA", "Problem solving"]
+          }
+        },
+        {
+          "title": "Smart India Hackathon",
+          "detail": "Selected to represent IIIT Nagpur with SATQuery (SIH26167), a vision-language assistant that answers questions about satellite imagery.",
+          "meta": "2026",
+          "tint": "rose",
+          "details": {
+            "result": "Selected to represent IIIT Nagpur",
+            "stats": [
+              { "value": "SIH26167", "label": "Problem statement ID" },
+              { "value": "9.5M", "label": "BigEarthNet records in our data engine" },
+              { "value": "2", "label": "Satellite sensors fused: radar + optical" },
+              { "value": "10", "label": "Planned build phases" }
+            ],
+            "summary": [
+              "Smart India Hackathon problem statement SIH26167 asks for an interactive vision-language assistant that lets people analyse multimodal remote-sensing imagery by asking questions in plain language. Our project, SATQuery, cleared IIIT Nagpur's internal selection and was chosen to represent the college.",
+              "Rather than building another satellite-image chatbot, we positioned SATQuery as a grounded, tool-using geospatial intelligence assistant: a question becomes an executable analysis plan, and every number comes from computer-vision and GIS tools instead of a language model's guess.",
+              "Beyond the design, we built working pieces: a data engine over BigEarthNet, a radar and optical fusion classifier, and query services that return answers together with detected classes and grounding boxes."
+            ],
+            "journey": [
+              { "when": "Problem statement", "text": "Chose SIH26167: an interactive vision-language assistant for multimodal remote-sensing image analysis through text queries." },
+              { "when": "Research", "text": "Surveyed existing work (RemoteCLIP, RS5M / GeoRSCLIP, GeoChat, RSGPT, SkyEyeGPT and TEOChat) to see what is already solved and where the real gaps are." },
+              { "when": "Direction", "text": "Defined the differentiator: reliable, grounded, tool-using geospatial reasoning, with quantitative answers, visual evidence, change analysis across dates and hallucination control." },
+              { "when": "Data", "text": "Built a data engine that streams about 9.5 million BigEarthNet records into LLaVA / ShareGPT-style training data and balanced Parquet datasets." },
+              { "when": "Modelling", "text": "Built a dual ResNet-18 late-fusion classifier over Sentinel-1 radar and Sentinel-2 optical imagery, served through a FastAPI endpoint." },
+              { "when": "Query layer", "text": "Added a VLM query service that returns an answer together with detected classes and grounding boxes." },
+              { "when": "Internal round", "text": "Prepared a presentation of our solution and took it through IIIT Nagpur's internal selection." },
+              { "when": "Result", "text": "Selected to represent IIIT Nagpur at Smart India Hackathon 2026." }
+            ],
+            "sections": [
+              {
+                "heading": "Problem statement",
+                "text": "SIH26167: build an interactive vision-language assistant that lets users analyse multimodal remote-sensing imagery through natural-language queries, while keeping the spatial and quantitative precision expected from real geospatial analysis."
+              },
+              {
+                "heading": "Questions SATQuery is built to answer",
+                "bullets": [
+                  "Identify all water bodies in this satellite image",
+                  "What percentage of the visible region is urbanised?",
+                  "Show the areas where vegetation appears stressed",
+                  "What changed between the 2022 and 2026 images?",
+                  "Find buildings close to the river and highlight them",
+                  "Estimate the area of the detected lake and show its boundary"
+                ]
+              },
+              {
+                "heading": "How the system is designed",
+                "bullets": [
+                  "A query planner parses the intent and a task router sends it to the right tool: VQA, detection, segmentation, change detection or GIS spatial operations",
+                  "An evidence layer attaches masks, boxes, polygons and measurements to every answer, and a verification layer adds confidence and consistency checks",
+                  "Design rule: never ask the language model to invent a measurement that an algorithm can calculate. Water area, for example, goes from segmentation to a mask to a geospatial area calculation, and only then to an explanation",
+                  "Positioned as a grounded, tool-using geospatial assistant that turns natural-language questions into verifiable satellite-image analyses"
+                ]
+              },
+              {
+                "heading": "Build plan",
+                "bullets": [
+                  "Ten phases: image pipeline, baseline vision tasks, change detection, natural-language query layer, VLM integration, geospatial reasoning, grounded evidence, reliability layer, production interface, and evaluation plus the SIH demo",
+                  "Planned stack for the full system (the map interface and PostGIS layer are planned, not built yet): Python, FastAPI, PyTorch, Hugging Face Transformers, OpenCV, Rasterio, GeoPandas, PostGIS and a React map interface"
+                ]
+              },
+              {
+                "heading": "How we planned to evaluate it",
+                "bullets": [
+                  "Question-answer accuracy and the rate of unsupported answers",
+                  "Detection (mAP, precision, recall) and segmentation (IoU, Dice)",
+                  "Change detection (IoU, F1) and grounding accuracy",
+                  "Measurement error for GIS quantities, response latency and end-to-end task success"
+                ]
+              },
+              {
+                "heading": "Risks we planned for",
+                "bullets": [
+                  "Very large satellite images can exceed VLM input limits, and small objects can be lost when images are resized",
+                  "Different sensors and spectral bands need different preprocessing, and clouds and shadows degrade analysis",
+                  "Language models can give convincing but unsupported answers",
+                  "Accurate measurements depend on correct projection, resolution and metadata",
+                  "Training a large VLM from scratch is unrealistic on a hackathon timeline, so the plan is to reuse and adapt strong open models"
+                ]
+              },
+              {
+                "heading": "Presentation",
+                "bullets": [
+                  "Prepared and delivered the presentation for our SATQuery solution",
+                  "Presented it as part of the internal college selection for SIH 2026"
+                ]
+              }
+            ],
+            "highlightsTitle": "What we built",
+            "highlights": [
+              "Data engine over BigEarthNet: about 9.5 million records (3.62M presence questions, 3.26M multiple-choice, 2.20M visual-grounding and 464K scene-caption items), with location, season and climate added to each prompt to reduce hallucination",
+              "A cleaned, enriched fusion dataset of paired Sentinel-1 (radar) and Sentinel-2 (optical) patches with captions, query prompts and target answers",
+              "A dual ResNet-18 late-fusion classifier on 19 CORINE land-cover classes, reporting fused, radar-only and optical-only predictions to show what fusion adds",
+              "FastAPI services for fusion classification and for VLM queries, returning answers with detected classes and grounding boxes",
+              "Training scripts and a Kaggle notebook for fine-tuning"
+            ],
+            "tags": [
+              "Vision-language model",
+              "Remote sensing",
+              "Sentinel-1 SAR",
+              "Sentinel-2",
+              "BigEarthNet",
+              "PyTorch",
+              "FastAPI",
+              "GIS"
+            ]
+          }
+        },
+        {
+          "title": "Competitive Programming",
+          "detail": "LeetCode rating 1631. CodeChef max rating 1562.",
+          "meta": "Ongoing",
+          "tint": "lavender",
+          "details": {
+            "result": "LeetCode 1631 · CodeChef max 1562",
+            "stats": [
+              { "value": "1631", "label": "LeetCode rating" },
+              { "value": "1562", "label": "CodeChef max rating" }
+            ],
+            "summary": [
+              "I practise competitive programming alongside my coursework. My current LeetCode rating is 1631 and my highest CodeChef rating is 1562. It keeps my data structures and algorithms sharp, which also supports my coursework in Design and Analysis of Algorithms."
+            ],
+            "tags": ["DSA", "Algorithms", "C++", "Python"]
+          }
+        },
+        {
+          "title": "College Website Building",
+          "detail": "Top 3 in a college-level competition.",
+          "meta": "2025",
+          "tint": "sky",
+          "details": {
+            "result": "Top 3 in a college-level competition",
+            "stats": [
+              { "value": "Top 3", "label": "College-level competition" }
+            ],
+            "summary": ["I secured a Top 3 position in a college-level website building competition in 2025."],
+            "tags": ["HTML", "CSS", "JavaScript"]
+          }
+        },
+        {
+          "title": "Branch Change on Merit",
+          "detail": "GPA 9.2 in first year, moved from CSE (HCI-GT) to CSE Core.",
+          "meta": "2024–25",
+          "tint": "peach",
+          "details": {
+            "result": "Moved to CSE Core on merit",
+            "stats": [
+              { "value": "9.2", "label": "First-year GPA" },
+              { "value": "9.05", "label": "Current CGPA" }
+            ],
+            "summary": [
+              "I scored a 9.2 GPA in my first year at IIIT Nagpur. On the strength of that result I switched from CSE (HCI-GT) to CSE Core on merit. My CGPA is currently 9.05."
+            ],
+            "journey": [
+              { "when": "2024", "text": "Started the B.Tech at IIIT Nagpur in CSE (HCI-GT)." },
+              { "when": "First year", "text": "Finished with a GPA of 9.2." },
+              { "when": "2024–25", "text": "Switched to CSE Core on merit." }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "roadmap",
+      "type": "roadmap",
+      "enabled": true,
+      "kicker": "Journey",
+      "title": "My roadmap",
+      "intro": "From school to hackathon stages across the country, the route so far and the road ahead.",
+      "items": [
+        {
+          "when": "2021 – 2023",
+          "kind": "Education",
+          "title": "School foundation",
+          "tint": "sky",
+          "text": "Completed Secondary and Senior Secondary education under the CBSE board with strong results, before moving on to a B.Tech.",
+          "stats": [
+            { "value": "92.4%", "label": "Secondary, 2021" },
+            { "value": "94.2%", "label": "Senior Secondary, 2023" }
+          ],
+          "tags": ["CBSE Board"]
+        },
+        {
+          "when": "2024",
+          "kind": "Milestone",
+          "title": "Joined IIIT Nagpur",
+          "tint": "lavender",
+          "text": "Began the B.Tech in Computer Science and Engineering at the Indian Institute of Information Technology Nagpur.",
+          "stats": [
+            { "value": "B.Tech", "label": "Computer Science & Engineering" },
+            { "value": "2028", "label": "Expected graduation" }
+          ],
+          "points": ["Enrolled at the Indian Institute of Information Technology Nagpur", "Started in CSE (HCI-GT)"],
+          "tags": ["IIIT Nagpur", "B.Tech CSE"]
+        },
+        {
+          "when": "2024–25",
+          "kind": "Achievement",
+          "title": "Branch change on merit",
+          "tint": "peach",
+          "text": "A strong first year earned a move from CSE (HCI-GT) to CSE Core on merit.",
+          "stats": [
+            { "value": "9.2", "label": "First-year GPA" },
+            { "value": "9.05", "label": "Current CGPA" }
+          ],
+          "points": [
+            "Scored a 9.2 GPA in the first year",
+            "Switched from CSE (HCI-GT) to CSE Core on merit",
+            "Core courses since: Design and Analysis of Algorithms, Operating Systems, DBMS, Computer Networks"
+          ],
+          "tags": ["CSE Core", "Merit"]
+        },
+        {
+          "when": "2025",
+          "kind": "Growth",
+          "title": "Open source, first wins and systems work",
+          "tint": "mint",
+          "text": "Open source contributions, a college competition podium, and two C++ systems projects.",
+          "stats": [
+            { "value": "Top 3", "label": "College website competition" },
+            { "value": "GSSoC", "label": "Open source contributor" }
+          ],
+          "points": [
+            "Contributed to open source as part of GirlScript Summer of Code 2025",
+            "Placed Top 3 in a college-level website building competition",
+            "Built a Real-Time Task Scheduler simulating FCFS, Round Robin and Priority scheduling with queues and min-heaps, including waiting and turnaround time analysis",
+            "Built a Graph Traversal Visualizer supporting BFS and DFS on directed and undirected graphs"
+          ],
+          "tags": ["C++", "OS Fundamentals", "Graph Theory", "Open source"],
+          "link": {
+            "label": "GitHub",
+            "url": "https://github.com/palakdeep-singh"
+          }
+        },
+        {
+          "when": "Dec 2025 – Jan 2026",
+          "kind": "Project",
+          "title": "AutoML Platform (MLForge Studio)",
+          "tint": "peach",
+          "text": "An end-to-end AutoML platform that takes a dataset from raw data to a deployed prediction endpoint.",
+          "stats": [
+            { "value": "End-to-end", "label": "Data to deployment" },
+            { "value": "REST API", "label": "Served with Flask" }
+          ],
+          "points": [
+            "Built a no-code, browser-based AutoML platform that takes a CSV to a trained, downloadable model",
+            "Automatic EDA and one-click cleaning: distributions, correlations, missing-value checks and type fixes",
+            "Target selection with automatic detection of regression or classification, then asynchronous feature engineering (polynomial, interaction and statistical transforms) and importance-based feature selection",
+            "Trains multiple models at once with a live progress dashboard, grid and randomized search for tuning, and cross-validation with automated model selection to compare candidates reliably",
+            "Results with confusion matrices, residual plots, feature importance and cross-validation scores, plus export of the sklearn pipeline (.pkl) and a one-click HTML report",
+            "Served through a Flask REST API, exposing training and prediction as web endpoints"
+          ],
+          "tags": ["Python", "Flask", "Scikit-learn"],
+          "link": {
+            "label": "View on GitHub",
+            "url": "https://github.com/Palakdeep-Singh/Auto-ML"
+          }
+        },
+        {
+          "when": "Feb – Jun 2026",
+          "kind": "Project",
+          "title": "NagarVaani",
+          "tint": "lavender",
+          "text": "A civic administration platform for government officers (CM, DM and Department Heads), built for India Innovates 2026.",
+          "stats": [
+            { "value": "Top 5", "label": "At India Innovates 2026" },
+            { "value": "WebRTC", "label": "Live audio and video calls" }
+          ],
+          "points": [
+            "A governance ecosystem for the Government of NCT of Delhi: an Express and Socket.IO backend on Supabase PostgreSQL, an admin and nodal-agency client, a CM executive dashboard and a calling system",
+            "CM Dashboard with live WebRTC audio/video calling, mic and camera controls, and auto-saved meeting notes",
+            "Executive knowledge graph linking the CM Office, districts, wards, assigned officers and citizen complaints, rendered by a custom graph engine with Dijkstra-style adjacency",
+            "District rankings based on SLA compliance, AI suggestions, and a mock MCD e-office file workflow with routing, remarks and approval chains",
+            "Submitted to India Innovates 2026, organised by MCD × IIT Kharagpur, at Bharat Mandapam, New Delhi"
+          ],
+          "tags": ["React 18", "TypeScript", "Tailwind CSS", "WebRTC", "Web Audio API", "Vite", "Context API"],
+          "stories": [
+            { "label": "India Innovates story", "section": "achievements", "index": 0 }
+          ],
+          "link": {
+            "label": "View on GitHub",
+            "url": "https://github.com/Palakdeep-Singh/NagarVaani_Web"
+          }
+        },
+        {
+          "when": "Mar – May 2026",
+          "kind": "Leadership",
+          "title": "IEEE GenAI research",
+          "tint": "sky",
+          "text": "Led a team in an international GenAI research project, taking the work from problem formulation through to a research paper.",
+          "stats": [
+            { "value": "Round 3", "label": "Reached" },
+            { "value": "275", "label": "Teams from 57 countries" },
+            { "value": "5", "label": "Team size" }
+          ],
+          "points": [
+            "Led a team of 5 as Research Team Lead, coordinating the team's efforts",
+            "Contributed to problem formulation, research methodology and technical analysis",
+            "Worked on documentation and preparation of the research paper",
+            "Presented across multiple stages of the IEEE GenAI Hackathon and advanced to Round 3"
+          ],
+          "tags": ["Generative AI", "Research", "Team leadership"],
+          "stories": [
+            { "label": "Read the full story", "section": "achievements", "index": 1 }
+          ]
+        },
+        {
+          "when": "2026",
+          "kind": "Hackathons",
+          "title": "Adobe, Flipkart Grid and Smart India Hackathon",
+          "tint": "mint",
+          "text": "Three national competitions in one year, from large online rounds to representing my college.",
+          "stats": [
+            { "value": "Round 2", "label": "Adobe, among 3 lakh+ students" },
+            { "value": "Round 3", "label": "Flipkart Grid 9.0" },
+            { "value": "SIH", "label": "Represented IIIT Nagpur" }
+          ],
+          "points": [
+            "Adobe Hackathon: qualified for Round 2 among more than 3 lakh students nationwide",
+            "Flipkart Grid 9.0: cleared the coding rounds and reached Round 3 of the engineering challenge",
+            "Smart India Hackathon: cleared IIIT Nagpur's internal selection with SATQuery (SIH26167), a vision-language assistant that answers questions about satellite imagery"
+          ],
+          "tags": ["SATQuery", "Coding rounds", "Problem solving"],
+          "stories": [
+            { "label": "Adobe", "section": "achievements", "index": 2 },
+            { "label": "Flipkart Grid", "section": "achievements", "index": 3 },
+            { "label": "SIH · SATQuery", "section": "achievements", "index": 4 }
+          ]
+        },
+        {
+          "when": "2026",
+          "kind": "Achievement",
+          "title": "Top 5 at India Innovates",
+          "tint": "rose",
+          "text": "Took NagarVaani to Bharat Mandapam and finished in the Top 5 among more than 1000 teams, as Team Lead.",
+          "stats": [
+            { "value": "Top 5", "label": "Among 1000+ teams" },
+            { "value": "New Delhi", "label": "Bharat Mandapam" }
+          ],
+          "points": ["Led the team as Team Lead", "Worked with Delhi government officials", "Organised by MCD × IIT Kharagpur"],
+          "tags": ["Team Lead", "Civic tech"],
+          "stories": [
+            { "label": "Read the full story", "section": "achievements", "index": 0 }
+          ]
+        },
+        {
+          "when": "Now",
+          "kind": "Today",
+          "title": "Pre-final year, looking ahead",
+          "tint": "lavender",
+          "current": true,
+          "text": "Studying at IIIT Nagpur with a 9.05 CGPA, a growing set of projects, and a record of hackathon results.",
+          "stats": [
+            { "value": "9.05", "label": "CGPA" },
+            { "value": "1631", "label": "LeetCode rating" },
+            { "value": "1562", "label": "CodeChef max rating" }
+          ],
+          "points": [
+            "Pre-final year B.Tech CSE student at IIIT Nagpur",
+            "Open to internship opportunities",
+            "Interested in ML, GenAI and full-stack products"
+          ],
+          "tags": ["Internships", "ML", "GenAI", "Full-stack"]
+        },
+        {
+          "when": "June 2028",
+          "kind": "Next stop",
+          "title": "Graduation",
+          "tint": "peach",
+          "upcoming": true,
+          "text": "Expected graduation with a B.Tech in Computer Science and Engineering from IIIT Nagpur.",
+          "stats": [
+            { "value": "2028", "label": "Expected graduation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numbers",
+      "type": "stats",
+      "enabled": true,
+      "nav": false,
+      "kicker": "By the numbers",
+      "title": "A snapshot",
+      "items": [
+        { "value": 1631, "label": "LeetCode rating", "sub": "CodeChef max rating 1562" },
+        { "value": 5, "label": "Hackathons", "sub": "IEEE GenAI, India Innovates, SIH, Flipkart Grid, Adobe" },
+        { "value": 9.05, "decimals": 2, "label": "Current CGPA", "sub": "B.Tech CSE, IIIT Nagpur" }
+      ]
+    },
+    {
+      "id": "about",
+      "type": "text",
+      "enabled": true,
+      "kicker": "About",
+      "title": "A little about me",
+      "facts": [
+        { "label": "Based in", "value": "Nagpur, India" },
+        { "label": "Studying", "value": "B.Tech CSE, IIIT Nagpur" },
+        { "label": "Graduating", "value": "June 2028" },
+        { "label": "CGPA", "value": "9.05 (current)" },
+        { "label": "Works in", "value": "C, C++, Java, Python, JavaScript" },
+        { "label": "Looking for", "value": "Internship opportunities" }
+      ],
+      "paragraphs": [
+        "I'm Palakdeep, a pre-final year Computer Science and Engineering student at IIIT Nagpur with a CGPA of 9.05. I build full-stack products and machine learning tools, and I enjoy leading small teams under hackathon deadlines.",
+        "In 2026 I led a team of 5 to Round 3 of the IEEE GenAI Hackathon (275 teams, 57 countries) and a team to the Top 5 at India Innovates 2026, working with Delhi government officials. I also practise competitive programming (LeetCode rating 1631).",
+        "I'm looking for internship opportunities where I can keep learning while shipping real work."
+      ]
+    },
+    {
+      "id": "skills",
+      "type": "skills",
+      "enabled": true,
+      "nav": false,
+      "kicker": "Toolkit",
+      "title": "Skills",
+      "groups": [
+        {
+          "group": "Languages",
+          "items": ["C", "C++", "Java", "Python", "JavaScript", "HTML", "CSS"]
+        },
+        {
+          "group": "Frameworks (elementary)",
+          "items": ["Flask", "React", "NumPy", "Pandas", "Scikit-learn", "TensorFlow"]
+        },
+        {
+          "group": "Developer tools",
+          "items": ["Git", "MySQL", "VS Code"]
+        },
+        {
+          "group": "Concepts",
+          "items": ["Machine Learning", "Deep Learning", "DSA", "OOP"]
+        },
+        {
+          "group": "Key courses",
+          "items": [
+            "Design & Analysis of Algorithms",
+            "Operating Systems",
+            "DBMS",
+            "Computer Networks",
+            "Theory of Computation",
+            "Cloud Computing",
+            "Optimization Techniques",
+            "Probability & Statistics"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experience",
+      "type": "timeline",
+      "enabled": true,
+      "kicker": "Experience",
+      "title": "Experience & activities",
+      "items": [
+        {
+          "role": "Research Team Lead",
+          "company": "IEEE GenAI Research Project (International)",
+          "period": "Mar 2026 – May 2026",
+          "points": [
+            "Led a team of 5 in an international GenAI research project, coordinating work and contributing to problem formulation, technical analysis and the research paper.",
+            "Contributed to research methodology, documentation and paper preparation, and presented across multiple stages of the IEEE GenAI Hackathon.",
+            "Advanced to Round 3, selected among 275 teams from 57 countries."
+          ]
+        },
+        {
+          "role": "Open Source Contributor",
+          "company": "GirlScript Summer of Code (GSSoC)",
+          "period": "2025",
+          "points": ["Contributed to open source projects as part of GSSoC 2025."]
+        }
+      ]
+    },
+    {
+      "id": "certifications",
+      "type": "cards",
+      "enabled": false,
+      "kicker": "Learning",
+      "title": "Certifications",
+      "items": [
+        { "title": "Example certificate", "detail": "Set enabled to true and replace this example with your own.", "meta": "2026", "tint": "mint" }
+      ]
+    },
+    {
+      "id": "resume",
+      "type": "resume",
+      "enabled": false,
+      "kicker": "Resume",
+      "title": "Resume"
+    },
+    {
+      "id": "contact",
+      "type": "contact",
+      "enabled": true,
+      "kicker": "Contact",
+      "title": "Let's build something together."
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const TINTS = ["lavender", "peach", "mint", "sky", "rose"];
+const tint = (t, i) => (TINTS.includes(t) ? t : TINTS[i % TINTS.length]);
+const pad = (n) => String(n).padStart(2, "0");
+const exists = async (url) => { try { return (await fetch(url, { method: "HEAD" })).ok; } catch { return false; } };
+
+/* ---------------------------------------------------------------
+   Section renderers. Each takes (section, content, numberLabel).
+   To add a new section TYPE, add a function here and register it
+   in RENDERERS below. To add a section, edit "sections" in content.json.
+---------------------------------------------------------------- */
+const head = (s, n) => `<p class="kicker reveal">${pad(n)} · ${esc(s.kicker || s.title)}</p><h2 class="reveal">${esc(s.title)}</h2>`;
+
+const RENDERERS = {
+  projects(s, c, n) {
+    const items = s.items || [];
+    const rest = items.length - 1, span = rest >= 3 ? 2 : rest === 2 ? 3 : 6;
+    return `<section id="${esc(s.id)}" class="block wrap">${head(s, n)}
+      <div class="grid" style="--s:${span}">${items.map((p, i) => `
+        <div class="card reveal ${i === 0 ? "feature " : ""}${tint(p.tint, i)}">
+          ${p.image ? `<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">` : ""}
+          <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
+          <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <div class="acts">
+            ${p.demo ? `<a class="abtn dark" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}
+            ${p.video ? `<a class="abtn dark" href="${esc(p.video)}" target="_blank" rel="noopener">Watch demo ↗</a>` : ""}
+            ${p.link ? `<a class="abtn" href="${esc(p.link)}" target="_blank" rel="noopener">View code ↗</a>` : ""}
+          </div>
+        </div>`).join("")}</div></section>`;
+  },
+
+  cards(s, c, n) {
+    return `<section id="${esc(s.id)}" class="block wrap">${head(s, n)}
+      <div class="ach">${(s.items || []).map((a, i) => a.details ? `
+        <div class="ach-card clickable reveal ${tint(a.tint, i)}" role="button" tabindex="0" data-sec="${esc(s.id)}" data-i="${i}" aria-label="Open details: ${esc(a.title)}">
+          <span>${esc(a.meta)}</span><h3>${esc(a.title)}</h3><p>${esc(a.detail)}</p><em class="go">View journey <i>→</i></em></div>` : `
+        <div class="ach-card reveal ${tint(a.tint, i)}"><span>${esc(a.meta)}</span><h3>${esc(a.title)}</h3><p>${esc(a.detail)}</p></div>`).join("")}</div></section>`;
+  },
+
+  text(s, c, n) {
+    const facts = s.facts && s.facts.length
+      ? `<aside class="facts reveal"><h4>Quick facts</h4><dl>${s.facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd></div>`).join("")}</dl></aside>` : "";
+    return `<section id="${esc(s.id)}" class="block narrow">${head(s, n)}
+      <div class="about-grid ${facts ? "has-facts" : ""}">
+        <div class="about reveal">${(s.paragraphs || []).map((p) => `<p>${esc(p)}</p>`).join("")}</div>${facts}</div></section>`;
+  },
+
+  stats(s, c, n) {
+    return `<section id="${esc(s.id)}" class="block wrap">${head(s, n)}
+      <div class="numbers" style="--n:${Math.min(4, (s.items || []).length || 1)}">${(s.items || []).map((x, i) => {
+        const num = Number(x.value);
+        return `<div class="num reveal ${TINTS[i % TINTS.length]}"><b ${Number.isFinite(num) ? `data-count="${num}" data-dec="${esc(x.decimals || 0)}" data-suffix="${esc(x.suffix || "")}"` : ""}>${esc(x.value)}${esc(x.suffix || "")}</b><strong>${esc(x.label)}</strong><span>${esc(x.sub || "")}</span></div>`;
+      }).join("")}</div></section>`;
+  },
+
+  roadmap(s, c, n) {
+    const items = s.items || [];
+    return `<section id="${esc(s.id)}" class="block wrap">${head(s, n)}
+      ${s.intro ? `<p class="lede reveal roadintro">${esc(s.intro)}</p>` : ""}
+      <div class="road">
+        <svg class="roadsvg" aria-hidden="true"><path class="r-base"/><path class="r-inner"/><path class="r-dash"/><path class="r-prog"/><g class="trav"><circle class="glow" r="22"/><circle class="dot" r="10"/></g></svg>
+        ${items.map((x, i) => `
+        <div class="stop ${i % 2 === 0 ? "r" : "l"} ${x.upcoming ? "upcoming" : ""} ${x.current ? "current" : ""}">
+          <div class="rcard reveal ${tint(x.tint, i)}">
+            <div class="rtop"><span class="rkind">${esc(x.kind || "")}</span><span class="rwhen">${esc(x.when)}</span></div>
+            <h3>${esc(x.title)}</h3><p class="rtext">${esc(x.text)}</p>
+            ${(x.stats || []).length ? `<div class="rstats">${x.stats.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : ""}
+            <div class="rextra">${(x.points || []).length ? `<ul class="rpts">${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+            ${(x.tags || []).length ? `<div class="tags rtags">${x.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+            ${(x.stories || []).length || x.link ? `<div class="ractions">${(x.stories || []).map((st) => `<button type="button" class="rbtn rstory" data-sec="${esc(st.section)}" data-i="${esc(st.index)}">${esc(st.label || "Read the full story")} <i>→</i></button>`).join("")}${x.link && x.link.url ? `<a class="rbtn ghostb" href="${esc(x.link.url)}" target="_blank" rel="noopener">${esc(x.link.label || "Open")} <i>↗</i></a>` : ""}</div>` : ""}</div>
+            ${(x.points || []).length || (x.tags || []).length || (x.stories || []).length || x.link ? `<button type="button" class="rmore" aria-expanded="false"><span>Read more</span> <i>▾</i></button>` : ""}
+          </div>
+          <div class="rmark"><b>${i + 1}</b></div>
+        </div>`).join("")}
+        <div class="rend" aria-hidden="true"><span class="flag"></span></div>
+      </div></section>`;
+  },
+
+  skills(s, c, n) {
+    return `<section id="${esc(s.id)}" class="block narrow">${head(s, n)}
+      <div class="skills">${(s.groups || []).map((g) => `
+        <div class="skill-row reveal"><h4>${esc(g.group)}</h4><div class="chipset">${(g.items || []).map((i) => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("")}</div></section>`;
+  },
+
+  timeline(s, c, n) {
+    return `<section id="${esc(s.id)}" class="block narrow">${head(s, n)}
+      <div class="timeline">${(s.items || []).map((j) => `
+        <div class="job reveal"><div class="when">${esc(j.period)}</div>
+        <h3>${esc(j.role)} <em>· ${esc(j.company)}</em></h3>
+        <ul>${(j.points || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul></div>`).join("")}</div></section>`;
+  },
+
+  resume(s, c, n) {
+    const edu = (c.education || []).map((e) => `${e.degree}, ${e.school} (${e.period})`).join(" · ");
+    return `<section id="${esc(s.id)}" class="block narrow">
+      <div class="resume-card reveal"><div>
+        <p class="kicker">${pad(n)} · ${esc(s.kicker || s.title)}</p><h2>${esc(s.title)}</h2>
+        <p class="muted">${esc(edu)}</p><p class="muted">${esc(c.availability)}</p></div>
+        <div class="resume-actions" id="resumeActions"></div></div>
+      <div class="pdf reveal" id="pdfWrap" hidden><iframe src="resume.pdf#toolbar=0&view=FitH" title="Resume PDF"></iframe></div></section>`;
+  },
+
+  contact(s, c, n) {
+    return `<section id="${esc(s.id)}" class="block wrap center contact">
+      <p class="kicker reveal">${pad(n)} · ${esc(s.kicker || s.title)}</p>
+      <h2 class="reveal big">${esc(s.title)}</h2>
+      <p class="lede reveal">Based in ${esc(c.location)}. The fastest way to reach me is email.</p>
+      <div class="cta reveal"><a class="btn primary" href="mailto:${esc(c.email)}">${esc(c.email)}</a>
+      ${c.links.map((l) => `<a class="btn ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}</div></section>`;
+  },
+};
+
+const activeSections = (c) => (c.sections || []).filter((s) => s.enabled !== false && RENDERERS[s.type]);
+
+async function init() {
+  const c = await (await fetch("content.json")).json();
+  const secs = activeSections(c);
+
+  document.title = `${c.name} · ${c.role}`;
+  $("heroBadge").textContent = c.badge || "";
+  $("heroRole").textContent = c.role;
+  $("heroTag").textContent = c.tagline;
+  $("chatTitle").textContent = `${c.name.split(" ")[0]}'s assistant`;
+  $("footName").textContent = `© ${new Date().getFullYear()} ${c.name}`;
+
+  typewriter($("typedText"), `Hi, I'm ${c.name}`);
+  heroCard(c);
+  $("marquee").innerHTML = (() => { const h = (c.marquee || []).map((w) => `<span>${esc(w)}</span>`).join(""); return h + h; })();
+  $("bento").innerHTML = (c.highlights || []).map((h) => `
+    <div class="tile reveal ${esc(h.tint || "")}"><span>${esc(h.label)}</span><b>${esc(h.value)}</b><small>${esc(h.sub || "")}</small></div>`).join("");
+
+  // sections, nav and side index all come from the same list
+  $("sections").innerHTML = secs.map((s, i) => RENDERERS[s.type](s, c, i + 1)).join("");
+  $("navLinks").innerHTML = secs.filter((s) => s.nav !== false).map((s) => `<a href="#${esc(s.id)}">${esc(s.navLabel || s.kicker || s.title)}</a>`).join("");
+  $("railL").innerHTML = [{ id: "intro", kicker: "Intro" }, ...secs].map((s, i) =>
+    `<a href="#${esc(s.id)}" data-s="${esc(s.id)}"><b>${pad(i)}</b><span>${esc(s.navLabel || s.kicker || s.title)}</span></a>`).join("");
+  $("railR").innerHTML = `<i></i><a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` +
+    c.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label.toUpperCase())}</a>`).join("") + `<i></i>`;
+  if (!secs.some((s) => s.type === "resume")) {
+    // No public resume: the hero button becomes a "request by email" link instead
+    const rb = document.querySelector('.hero .cta a[href="#resume"]');
+    if (rb) {
+      rb.href = `mailto:${c.email}?subject=${encodeURIComponent("Resume request")}&body=${encodeURIComponent("Hi " + c.name + ",\n\nCould you please share your resume?\n\nThanks")}`;
+      rb.textContent = "Request resume";
+    }
+  }
+
+  if ($("resumeActions")) {
+    const hasPdf = await exists("resume.pdf");
+    $("resumeActions").innerHTML = hasPdf
+      ? `<a class="btn primary" href="resume.pdf" download>Download PDF</a><a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener">Open in new tab</a>`
+      : `<span class="muted">Add resume.pdf to this folder to enable download.</span>`;
+    $("pdfWrap").hidden = !hasPdf;
+  }
+
+  setupNav();
+  setupStories(c);
+  setupRoads();
+  setupCounters();
+  setupReveal();
+  setupChat(c);
+}
+
+/* Count-up numbers for "stats" sections */
+function setupCounters() {
+  const els = [...document.querySelectorAll("[data-count]")];
+  const fmt = (el, v) => { el.textContent = (+el.dataset.dec ? v.toFixed(+el.dataset.dec) : Math.round(v)) + (el.dataset.suffix || ""); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("static")) { els.forEach((el) => fmt(el, +el.dataset.count)); return; }
+  els.forEach((el) => fmt(el, 0));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, t0 = performance.now(), dur = 1500;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur); fmt(el, to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: 0.4 });
+  els.forEach((el) => io.observe(el));
+}
+
+/* Winding road: a path through every stop; a traveller moves along it as you scroll. */
+function setupRoads() {
+  document.querySelectorAll(".road").forEach((road) => {
+    const svg = road.querySelector("svg"), stops = [...road.querySelectorAll(".stop")];
+    const paths = ["r-base", "r-inner", "r-dash", "r-prog"].map((k) => svg.querySelector("." + k));
+    const trav = svg.querySelector(".trav"), end = road.querySelector(".rend");
+    const staticMode = location.search.includes("static") || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let L = 0, pts = [];
+
+    const build = () => {
+      const W = road.clientWidth, H = road.offsetHeight, mobile = W < 820;
+      const A = mobile ? 0 : Math.min(110, W * 0.07), cx = mobile ? 30 : W / 2;
+      svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      pts = stops.map((st, i) => ({ x: mobile ? cx : cx + (i % 2 === 0 ? -A : A), y: st.offsetTop + st.offsetHeight / 2 }));
+      stops.forEach((st, i) => { const m = st.querySelector(".rmark"); m.style.left = pts[i].x + "px"; m.style.top = pts[i].y - st.offsetTop + "px"; });
+      const first = pts[0], last = pts[pts.length - 1], y0 = Math.max(10, first.y - 120), y1 = last.y + 150;
+      let d = `M ${first.x} ${y0} L ${first.x} ${first.y}`;
+      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2; d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`; }
+      d += ` L ${last.x} ${y1}`;
+      paths.forEach((p) => p.setAttribute("d", d));
+      L = paths[3].getTotalLength();
+      paths[3].style.strokeDasharray = L;
+      end.style.left = last.x + "px"; end.style.top = y1 + "px";
+      update();
+    };
+
+    const update = () => {
+      if (!L) return;
+      const top = road.getBoundingClientRect().top + scrollY;
+      let p = staticMode ? 1 : (scrollY + innerHeight * 0.62 - top) / road.offsetHeight;
+      p = Math.max(0, Math.min(1, p));
+      paths[3].style.strokeDashoffset = L * (1 - p);
+      const pt = paths[3].getPointAtLength(L * p);
+      trav.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
+      stops.forEach((st, i) => st.classList.toggle("on", pts[i] && pt.y >= pts[i].y - 4));
+      end.classList.toggle("on", p > 0.985);
+    };
+
+    build();
+    addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(build).observe(road);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  });
+}
+
+/* Detail view: any card item with a "details" object opens as a story sheet. */
+function setupStories(c) {
+  const modal = $("modal"), body = $("mBody");
+  let lastFocus = null;
+  const list = (arr, cls = "") => arr && arr.length ? arr : [];
+
+  const render = (item) => {
+    const d = item.details || {};
+    const sub = [item.meta, d.role].filter(Boolean).join(" · ");
+    body.innerHTML = `
+      <div class="mhead ${tint(item.tint, 0)}">
+        <span class="mmeta">${esc(sub)}</span>
+        <h3 id="mTitle">${esc(item.title)}</h3>
+        ${d.result ? `<p class="mresult">${esc(d.result)}</p>` : ""}
+      </div>
+      <div class="mbody">
+        ${list(d.stats).length ? `<div class="mstats">${d.stats.map((x) => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>` : ""}
+        ${list(d.summary).map((p) => `<p class="msum">${esc(p)}</p>`).join("")}
+        ${list(d.journey).length ? `<h4>The journey</h4><ol class="steps">${d.journey.map((s) => `<li><i></i><div><span>${esc(s.when)}</span><p>${esc(s.text)}</p></div></li>`).join("")}</ol>` : ""}
+        ${list(d.sections).map((x) => `<h4>${esc(x.heading)}</h4>${x.text ? `<p class="msum">${esc(x.text)}</p>` : ""}${list(x.bullets).length ? `<ul class="mlist">${x.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}`).join("")}
+        ${list(d.highlights).length ? `<h4>${esc(d.highlightsTitle || "Highlights")}</h4><ul class="mlist">${d.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+        ${list(d.tags).length ? `<div class="tags mtags">${d.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+        ${d.link && d.link.url ? `<a class="btn primary" href="${esc(d.link.url)}" target="_blank" rel="noopener">${esc(d.link.label || "Learn more")}</a>` : ""}
+      </div>`;
+  };
+  const open = (el) => {
+    const sec = (c.sections || []).find((s) => s.id === el.dataset.sec);
+    const item = sec && sec.items && sec.items[Number(el.dataset.i)];
+    if (!item) return;
+    lastFocus = el; render(item);
+    modal.hidden = false; document.body.style.overflow = "hidden";
+    modal.querySelector(".sheet").scrollTop = 0;
+    requestAnimationFrame(() => modal.classList.add("show"));
+    $("mClose").focus();
+  };
+  const close = () => {
+    modal.classList.remove("show"); document.body.style.overflow = "";
+    setTimeout(() => { modal.hidden = true; }, 220);
+    if (lastFocus) lastFocus.focus();
+  };
+  document.addEventListener("click", (e) => {
+    const card = e.target.closest(".ach-card.clickable, .rstory");
+    if (card) return open(card);
+    if (e.target === modal || e.target.closest("#mClose")) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".ach-card.clickable")) { e.preventDefault(); open(e.target); }
+  });
+  // deep link: yoursite.com/#story=achievements-0 opens that card's journey
+  const m = location.hash.match(/^#story=([\w-]+)-(\d+)$/);
+  if (m) { const el = document.querySelector(`.ach-card.clickable[data-sec="${m[1]}"][data-i="${m[2]}"]`); if (el) open(el); }
+}
+
+/* Types the text, holds, deletes, and repeats. */
+function typewriter(el, text) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("static")) { el.textContent = text; return; }
+  let i = 0, dir = 1;
+  const tick = () => {
+    i += dir;
+    el.textContent = text.slice(0, i);
+    let wait = dir === 1 ? 85 : 38;
+    if (dir === 1 && i === text.length) { dir = -1; wait = 2400; }
+    else if (dir === -1 && i === 0) { dir = 1; wait = 600; }
+    setTimeout(tick, wait);
+  };
+  setTimeout(tick, 500);
+}
+
+async function heroCard(c) {
+  $("pName").textContent = c.name;
+  $("pSub").textContent = c.badge || c.role;
+  $("pStatus").textContent = /internship/i.test(c.availability) ? "Open to internships" : "Available";
+  $("avatar").textContent = c.name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  for (const f of ["photo.jpg", "photo.png", "photo.jpeg", "photo.webp"]) {
+    if (await exists(f)) { $("avatar").innerHTML = `<img src="${f}" alt="${esc(c.name)}">`; break; }
+  }
+  const h = c.highlights || [];
+  $("pMeta").innerHTML = [h[1], h[2]].filter(Boolean).map((x) => `<div><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("");
+  [["chip1", 0], ["chip2", 1]].forEach(([id, i]) => {
+    const x = (c.heroChips || [])[i];
+    if (x) $(id).innerHTML = `<b>${esc(x.value)}</b><span>${esc(x.label)}</span>`; else $(id).style.display = "none";
+  });
+}
+
+function setupReveal() {
+  const nav = $("nav"), bar = $("progress");
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", scrollY > 8);
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + "%";
+  };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  const links = [...document.querySelectorAll("#railL a")];
+  const spy = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.dataset.s === e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  links.forEach((a) => { const s = document.getElementById(a.dataset.s); if (s) spy.observe(s); });
+
+  if (location.search.includes("static")) {
+    document.documentElement.classList.add("static");
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; io.observe(el); });
+}
+
+function setupChat(c) {
+  const chat = $("chat"), msgs = $("msgs"), input = $("chatInput");
+  const history = [];
+  const first = c.name.split(" ")[0];
+  const open = () => { chat.hidden = false; $("fab").hidden = true; input.focus(); };
+  const close = () => { chat.hidden = true; $("fab").hidden = false; };
+  ["fab", "navAsk", "heroAsk"].forEach((id) => $(id).addEventListener("click", open));
+  $("chatClose").addEventListener("click", close);
+
+  const add = (text, who) => {
+    const d = document.createElement("div");
+    d.className = `m ${who}`; d.textContent = text;
+    msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+  };
+  add(`Hi! I'm ${first}'s assistant. Ask me about their experience, projects, skills or availability.`, "bot");
+
+  const suggestions = ["What are their strongest skills?", "Tell me about their projects", "Which hackathons?", "Are they available to join?", "How can I contact them?"];
+  $("chips").innerHTML = suggestions.map((s) => `<button type="button">${esc(s)}</button>`).join("");
+  $("chips").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") send(e.target.textContent); });
+
+  async function send(q) {
+    q = q.trim(); if (!q) return;
+    input.value = ""; add(q, "user");
+    const typing = add("Thinking…", "bot"); typing.classList.add("typing");
+    try {
+      const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, history: history.slice(-6) }) });
+      const data = await r.json();
+      typing.classList.remove("typing");
+      typing.textContent = data.reply || "Sorry, something went wrong.";
+      history.push({ role: "user", content: q }, { role: "assistant", content: typing.textContent });
+    } catch {
+      typing.classList.remove("typing");
+      typing.textContent = `I couldn't reach the assistant. You can email ${c.email}.`;
+    }
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  $("chatForm").addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+}
+
+init();
+
+/* Mobile menu + roadmap "Read more" toggles */
+function setupNav() {
+  const nav = $("nav"), btn = $("navToggle");
+  if (btn) {
+    const set = (open) => { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+    btn.addEventListener("click", () => set(!nav.classList.contains("open")));
+    $("navLinks").addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    addEventListener("resize", () => { if (innerWidth > 900) set(false); });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".rmore");
+    if (!b) return;
+    const card = b.closest(".rcard"), open = card.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    b.querySelector("span").textContent = open ? "Show less" : "Read more";
+  });
+}

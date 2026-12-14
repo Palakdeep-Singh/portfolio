@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palakdeep | B.Tech CSE Student at IIIT Nagpur</title>
+  <meta name="description" content="Palakdeep, B.Tech CSE student at IIIT Nagpur (class of 2028). Top 5 at India Innovates 2026, IEEE GenAI research lead, Smart India Hackathon team. Projects, achievements and an AI assistant for recruiters.">
+  <meta name="author" content="Palakdeep">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Palakdeep | B.Tech CSE Student at IIIT Nagpur">
+  <meta property="og:description" content="Top 5 at India Innovates 2026. Hackathon team lead, full-stack builder, interested in ML and GenAI. Ask the assistant anything.">
+  <meta property="og:image" content="/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Palakdeep","jobTitle":"B.Tech Computer Science Student","alumniOf":{"@type":"CollegeOrUniversity","name":"Indian Institute of Information Technology Nagpur"},"email":"mailto:palakdeep8055@gmail.com","sameAs":["https://github.com/palakdeep-singh","https://linkedin.com/in/palakdeep-singh"]}</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <noscript><div style="padding:120px 24px;max-width:700px;margin:0 auto;font:18px/1.6 system-ui"><h1>Palakdeep</h1><p>B.Tech Computer Science student at IIIT Nagpur (class of 2028). Top 5 at India Innovates 2026; IEEE GenAI research lead; Smart India Hackathon team (SATQuery).</p><p><a href="https://github.com/palakdeep-singh">GitHub</a> · <a href="https://linkedin.com/in/palakdeep-singh">LinkedIn</a> · palakdeep8055@gmail.com</p><p>Please enable JavaScript to view the full portfolio.</p></div></noscript>
+  <div class="progress" id="progress"></div>
+  <div class="sidefx" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="brand" href="#intro" id="brand">Portfolio</a>
+      <nav id="navLinks"></nav>
+      <div class="nav-r"><button class="pill" id="navAsk">Ask AI</button><button class="burger" id="navToggle" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+    </div>
+  </header>
+
+  <!-- Side rails (wide screens). Built from content.json sections. -->
+  <nav class="rail rail-l" id="railL" aria-label="Sections"></nav>
+  <aside class="rail rail-r" id="railR"></aside>
+
+  <main>
+    <section class="hero wrap" id="intro">
+      <div class="hero-copy">
+        <span class="badge rise" id="heroBadge"></span>
+        <h1 class="rise" id="typed"><span id="typedText"></span><i class="caret"></i></h1>
+        <p class="role rise" id="heroRole"></p>
+        <p class="lede rise" id="heroTag"></p>
+        <div class="cta rise">
+          <button class="btn primary" id="heroAsk">Ask my assistant</button>
+          <a class="btn ghost" href="#resume">Resume</a>
+        </div>
+      </div>
+      <div class="hero-art rise">
+        <div class="profile">
+          <div class="avatar" id="avatar"></div>
+          <h3 id="pName"></h3>
+          <p id="pSub"></p>
+          <div class="status"><i></i><span id="pStatus"></span></div>
+          <div class="pmeta" id="pMeta"></div>
+        </div>
+        <div class="chip c1" id="chip1"></div>
+        <div class="chip c2" id="chip2"></div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+    <section class="snapshot wrap">
+      <div class="bento" id="bento"></div>
+    </section>
+
+    <!-- All other sections are generated from "sections" in content.json -->
+    <div id="sections"></div>
+  </main>
+
+  <footer><span id="footName"></span> · Built with care</footer>
+
+  <!-- Achievement / story detail sheet -->
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <button class="mclose" id="mClose" aria-label="Close">✕</button>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <button class="fab" id="fab" aria-label="Open assistant">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+  </button>
+  <aside class="chat" id="chat" aria-live="polite" hidden>
+    <div class="chat-head">
+      <div><strong id="chatTitle">Assistant</strong><span>Ask anything about my work</span></div>
+      <button id="chatClose" aria-label="Close">✕</button>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="chips"></div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" placeholder="Ask a question…" autocomplete="off" maxlength="400">
+      <button type="submit" aria-label="Send">↑</button>
+    </form>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
