@@ -15,19 +15,26 @@ const head = (s, n) => `<p class="kicker reveal">${pad(n)} · ${esc(s.kicker || 
 const RENDERERS = {
   projects(s, c, n) {
     const items = s.items || [];
-    const rest = items.length - 1, span = rest >= 3 ? 2 : rest === 2 ? 3 : 6;
+    const rest = items.length - 1, span = rest === 4 || rest === 2 ? 3 : rest >= 3 ? 2 : 6;
+    const stats = (p) => (p.stats || []).length ? `<div class="cstats">${p.stats.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : "";
+    const pts = (p) => (p.points || []).length ? `<ul class="cpts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
     return `<section id="${esc(s.id)}" class="block wrap">${head(s, n)}
       <div class="grid" style="--s:${span}">${items.map((p, i) => `
-        <div class="card reveal ${i === 0 ? "feature " : ""}${tint(p.tint, i)}">
-          ${p.image ? `<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">` : ""}
-          <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
-          <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-          <div class="acts">
-            ${p.demo ? `<a class="abtn dark" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}
-            ${p.video ? `<a class="abtn dark" href="${esc(p.video)}" target="_blank" rel="noopener">Watch demo ↗</a>` : ""}
-            ${p.link ? `<a class="abtn" href="${esc(p.link)}" target="_blank" rel="noopener">View code ↗</a>` : ""}
+        <article class="card reveal ${i === 0 ? "feature " : ""}${tint(p.tint, i)}">
+          <div class="cmain">
+            <div class="ctop"><span class="ckind">${esc(p.kind || "Project")}</span>${i === 0 ? '<span class="cflag">Featured</span>' : ""}</div>
+            ${p.image ? `<img class="shot" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">` : ""}
+            <h3>${esc(p.title)}</h3><p class="cdesc">${esc(p.desc)}</p>
+            <div class="tags">${(p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+            <div class="acts">
+              ${p.demo ? `<a class="abtn dark" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo ↗</a>` : ""}
+              ${p.video ? `<a class="abtn dark" href="${esc(p.video)}" target="_blank" rel="noopener">Watch demo ↗</a>` : ""}
+              ${p.link ? `<a class="abtn" href="${esc(p.link)}" target="_blank" rel="noopener">View code ↗</a>` : ""}
+              ${!p.link && p.note ? `<span class="cnote">${esc(p.note)}</span>` : ""}
+            </div>
           </div>
-        </div>`).join("")}</div></section>`;
+          ${(p.stats || []).length || (p.points || []).length ? `<div class="cside">${stats(p)}${pts(p)}</div>` : ""}
+        </article>`).join("")}</div></section>`;
   },
 
   cards(s, c, n) {

@@ -52,21 +52,79 @@
           "desc": "A civic administration platform for government officers (CM / DM / Department Heads), submitted to India Innovates 2026 at Bharat Mandapam, New Delhi. Features a CM dashboard with live WebRTC audio/video calls and auto-saved meeting notes, plus a dynamic org-hierarchy graph of the chain of command.",
           "tags": ["React 18", "TypeScript", "Tailwind CSS", "WebRTC", "Web Audio API", "Vite"],
           "link": "https://github.com/Palakdeep-Singh/NagarVaani_Web",
-          "tint": "lavender"
+          "tint": "lavender",
+          "kind": "Full-stack · Civic tech",
+          "stats": [
+            { "value": "Top 5", "label": "India Innovates 2026" },
+            { "value": "1000+", "label": "Teams in the event" }
+          ],
+          "points": [
+            "CM dashboard with live WebRTC calling and auto-saved meeting notes",
+            "Knowledge graph linking districts, wards, officers and complaints",
+            "District leaderboards from SLA compliance, plus a mock MCD e-office file workflow"
+          ]
+        },
+        {
+          "title": "BizPilot",
+          "kind": "AI agent · Small-business finance",
+          "desc": "A cash-flow operator for small businesses. It reads invoices, bills and a bank statement, forecasts cash 13 weeks ahead, and drafts the follow-up work: reminders for late invoices and bills that can wait. Nothing goes out until the owner approves it. Built and tested on synthetic sample data.",
+          "stats": [
+            { "value": "13 weeks", "label": "Cash forecast" },
+            { "value": "149", "label": "Automated tests" }
+          ],
+          "points": [
+            "Forecast simulates 400 possible futures from how each customer has actually paid in the past",
+            "Daily agent flags overdue invoices, duplicate or unusual bills and cash shortfalls, and logs every action with a reason",
+            "Imports from CSV, bank statements, a watched folder or an API; optional LangGraph + Groq analyst that explains the numbers"
+          ],
+          "tags": ["Python", "LangGraph", "Groq", "Vanilla JS", "SVG charts", "Docker"],
+          "note": "Source code is private",
+          "tint": "sky"
+        },
+        {
+          "title": "StockAgent",
+          "kind": "AI agents · Market analytics",
+          "desc": "A BSE stock analysis platform. A LangGraph pipeline of agents covers technicals, fundamentals, news, forecasts, risk and a bull-versus-bear debate, and a C++ tick engine checks the agents' plan against every incoming price tick. It reports analytics, not buy or sell advice.",
+          "stats": [
+            { "value": "~0.9 µs", "label": "Engine tick latency, simulated feed" },
+            { "value": "4", "label": "Forecast models" }
+          ],
+          "points": [
+            "Forecast ensemble of LightGBM, ARIMA, ETS and GARCH, with a published forward-test record",
+            "C++ engine measured at about 0.9 µs median tick-to-message on simulated ticks; the real exchange feed adds network time",
+            "Default data is 15-minute delayed; the Angel One live-feed path is built and verified against simulated ticks only"
+          ],
+          "tags": ["Python", "FastAPI", "LangGraph", "LightGBM", "C++", "WebSocket"],
+          "note": "Runs locally",
+          "tint": "rose"
         },
         {
           "title": "AutoML Platform (MLForge Studio)",
           "desc": "An end-to-end AutoML platform covering data analysis, feature engineering, model training and evaluation. Automated preprocessing, cross-validation and model selection, served through a Flask REST API.",
           "tags": ["Python", "Flask", "Scikit-learn"],
           "link": "https://github.com/Palakdeep-Singh/Auto-ML",
-          "tint": "peach"
+          "tint": "peach",
+          "kind": "Machine learning · Web app",
+          "stats": [
+            { "value": "CSV → model", "label": "No-code flow" }
+          ],
+          "points": [
+            "Automatic EDA and one-click data cleaning",
+            "Trains several models at once with live progress and hyperparameter search",
+            "Exports the sklearn pipeline and a one-click HTML report"
+          ]
         },
         {
           "title": "DSA & System Simulation",
           "desc": "A real-time task scheduler simulating FCFS, Round Robin and Priority scheduling with waiting and turnaround analysis, plus a BFS/DFS graph traversal visualizer.",
           "tags": ["C++", "OS Fundamentals", "Graph Theory"],
           "link": "https://github.com/palakdeep-singh",
-          "tint": "mint"
+          "tint": "mint",
+          "kind": "Systems · C++",
+          "points": [
+            "FCFS, Round Robin and Priority scheduling with waiting and turnaround analysis",
+            "BFS and DFS graph traversal visualizer"
+          ]
         }
       ]
     },
@@ -571,6 +629,23 @@
           ]
         },
         {
+          "when": "Late 2026",
+          "kind": "Project",
+          "title": "BizPilot and StockAgent",
+          "tint": "mint",
+          "text": "Two AI-agent products: a cash-flow operator for small businesses and a BSE stock analysis platform with a C++ tick engine.",
+          "stats": [
+            { "value": "149", "label": "BizPilot tests" },
+            { "value": "~0.9 µs", "label": "Engine latency, simulated" }
+          ],
+          "points": [
+            "BizPilot forecasts cash 13 weeks ahead and drafts reminders and bill holds that wait for the owner's approval",
+            "StockAgent runs a LangGraph pipeline (technicals, fundamentals, news, forecasts, risk, debate) and a C++ engine that checks its plan on every tick",
+            "Both are built and tested on sample or delayed data and say so; neither has been validated with real customers or a live market yet"
+          ],
+          "tags": ["LangGraph", "Python", "C++", "FastAPI", "Groq"]
+        },
+        {
           "when": "Now",
           "kind": "Today",
           "title": "Pre-final year, looking ahead",
@@ -649,7 +724,7 @@
         },
         {
           "group": "Frameworks (elementary)",
-          "items": ["Flask", "React", "NumPy", "Pandas", "Scikit-learn", "TensorFlow"]
+          "items": ["Flask", "React", "NumPy", "Pandas", "Scikit-learn", "TensorFlow", "FastAPI", "LangGraph", "LightGBM"]
         },
         {
           "group": "Developer tools",
