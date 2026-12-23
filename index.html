@@ -20,7 +20,8 @@
 <body>
   <noscript><div style="padding:120px 24px;max-width:700px;margin:0 auto;font:18px/1.6 system-ui"><h1>Palakdeep</h1><p>B.Tech Computer Science student at IIIT Nagpur (class of 2028). Top 5 at India Innovates 2026; IEEE GenAI research lead; Smart India Hackathon team (SATQuery).</p><p><a href="https://github.com/palakdeep-singh">GitHub</a> · <a href="https://linkedin.com/in/palakdeep-singh">LinkedIn</a> · palakdeep8055@gmail.com</p><p>Please enable JavaScript to view the full portfolio.</p></div></noscript>
   <div class="progress" id="progress"></div>
-  <div class="sidefx" aria-hidden="true"></div>
+  <div class="sidefx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i></div>
+  <canvas id="bg" class="bgfx" aria-hidden="true"></canvas>
 
   <header class="nav" id="nav">
     <div class="nav-in">
@@ -36,6 +37,7 @@
 
   <main>
     <section class="hero wrap" id="intro">
+      <div class="hero-panel" aria-hidden="true"><i class="dots"></i></div>
       <div class="hero-copy">
         <span class="badge rise" id="heroBadge"></span>
         <h1 class="rise" id="typed"><span id="typedText"></span><i class="caret"></i></h1>
@@ -45,8 +47,10 @@
           <button class="btn primary" id="heroAsk">Ask my assistant</button>
           <a class="btn ghost" href="#resume">Resume</a>
         </div>
+        <div class="hero-links rise" id="heroLinks"></div>
       </div>
       <div class="hero-art rise">
+        <div class="orbit" aria-hidden="true"><i></i><i></i></div>
         <div class="profile">
           <div class="avatar" id="avatar"></div>
           <h3 id="pName"></h3>
@@ -57,11 +61,12 @@
         <div class="chip c1" id="chip1"></div>
         <div class="chip c2" id="chip2"></div>
       </div>
+      <a class="scrollcue" href="#snap" aria-label="Scroll down"><span></span></a>
     </section>
 
     <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
-    <section class="snapshot wrap">
+    <section class="snapshot wrap" id="snap">
       <div class="bento" id="bento"></div>
     </section>
 
