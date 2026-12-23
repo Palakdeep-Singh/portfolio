@@ -72,7 +72,7 @@ function rows(items, mode) {
 
 function incursionAct() {
   const s = sec("achievements"); if (!s) return "";
-  return `<section class="act right" id="engagements" data-act="ACT IV · INCURSION"><div class="panel wide">
+  return `<section class="act right" id="engagements" data-act="ACT IV · COLLISION"><div class="panel wide">
     <p class="tag rv">Under fire</p><h2 class="title rv">Held the <span>line</span></h2>
     <p class="lead rv" style="margin-bottom:30px">Hackathons and competitions, the engagements that tested the work. Tap any entry for the debrief.</p>
     <div class="log-list">${rows(s.items, "ach")}</div></div></section>`;
@@ -257,68 +257,108 @@ function initScene() {
   scene.add(new THREE.AmbientLight(0x1a2438, 0.7));
   const hotLight = new THREE.PointLight(0xff3040, 0, 120, 1.6); scene.add(hotLight);
 
-  /* planet */
+  /* two worlds: Earth-like planet (A) and a dark lava world (B) that will collide */
+  const RB = 8.5;
+  const dirB = new THREE.Vector3(.83, .22, -.52).normalize();
+  const bContact = dirB.clone().multiplyScalar(R + RB);
+  const bStart = new THREE.Vector3(46, 20, -330);
   const noiseGLSL = `
     float hash(vec3 p){ p=fract(p*0.3183099+.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
     float noise(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
       return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
                  mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
     float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*noise(p); p*=2.03; a*=.5; } return s; }`;
-  const planetU = { uSun: { value: SUN }, uTime: { value: 0 }, uThreat: { value: 0 } };
-  const planet = new THREE.Mesh(new THREE.SphereGeometry(R, small ? 64 : 112, small ? 64 : 112), new THREE.ShaderMaterial({
-    uniforms: planetU,
-    vertexShader: `varying vec3 vPos; varying vec3 vNw; varying vec3 vW;
-      void main(){ vPos=position; vNw=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`,
-    fragmentShader: `uniform vec3 uSun; uniform float uTime; uniform float uThreat; varying vec3 vPos; varying vec3 vNw; varying vec3 vW;
-      ${noiseGLSL}
-      void main(){
-        vec3 p=normalize(vPos); float h=fbm(p*2.2);
-        float land=smoothstep(.535,.565,h);
-        vec3 ocean=mix(vec3(.004,.028,.085),vec3(.014,.11,.22),smoothstep(.28,.5,h));
-        float lat=abs(p.y);
-        vec3 landc=mix(vec3(.045,.11,.04),vec3(.26,.21,.12),smoothstep(.56,.70,h)); landc=mix(landc,vec3(.34,.32,.29),smoothstep(.68,.8,h));
-        landc=mix(landc,vec3(.82,.86,.9),smoothstep(.84,.96,lat+(h-.5)*.3));
-        vec3 base=mix(ocean,landc,land);
-        vec3 n=normalize(vNw); vec3 L=normalize(uSun);
-        float d=dot(n,L); float day=smoothstep(-.06,.32,d);
-        vec3 col=base*(.03+day*1.05);
-        vec3 V=normalize(cameraPosition-vW); vec3 Hh=normalize(L+V);
-        col+=(1.-land)*pow(max(dot(n,Hh),0.),70.)*.55*day;
-        float city=smoothstep(.60,.78,fbm(p*15.+3.))*land*(1.-smoothstep(-.02,.2,d));
-        col+=vec3(1.,.70,.32)*city*.95*(1.-uThreat*.75);
-        float tw=exp(-pow((d)*5.,2.))*.35; col+=vec3(.9,.35,.15)*tw*(1.-land*.3)*.35;
-        float cr=smoothstep(.60,.66,fbm(p*6.5+vec3(uTime*.015)));
-        float cr2=smoothstep(.70,.74,fbm(p*14.+7.));
-        col+=vec3(1.,.14,.04)*(cr*1.5+cr2*1.2)*uThreat*(.55+.45*(1.-day));
-        col*=1.-uThreat*.28;
-        gl_FragColor=vec4(col,1.);
-        #include <tonemapping_fragment>
-        #include <colorspace_fragment>
-      }`,
-  }));
-  scene.add(planet);
-  const cloudU = { uSun: { value: SUN }, uTime: { value: 0 }, uThreat: { value: 0 } };
+  const planetVS = `varying vec3 vPos; varying vec3 vNw; varying vec3 vW;
+      void main(){ vPos=position; vNw=normalize(mat3(modelMatrix)*normal); vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }`;
+  const planetHead = `uniform vec3 uSun; uniform float uTime; uniform float uThreat; uniform float uBreak; uniform float uSeed; varying vec3 vPos; varying vec3 vNw; varying vec3 vW; ${noiseGLSL}`;
+  /* the shell dissolves along a noise front as uBreak rises; the inside shows molten lava */
+  const dissolveGLSL = `
+    float bn=fbm(normalize(vPos)*2.4+uSeed); float thr=mix(-.12,.9,uBreak);
+    if(bn<thr) discard;
+    float edge=(1.-smoothstep(0.,.06,bn-thr))*step(.001,uBreak);`;
+  const tailGLSL = `
+    vec3 lava=mix(vec3(1.,.25,.04),vec3(1.,.8,.4),fbm(normalize(vPos)*7.+uTime*.2));
+    if(!gl_FrontFacing) col=lava*(1.2+edge); else col+=lava*edge*2.2;
+    gl_FragColor=vec4(col,1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>`;
+  const earthBody = `
+    vec3 p=normalize(vPos); float h=fbm(p*2.2);
+    float land=smoothstep(.535,.565,h);
+    vec3 ocean=mix(vec3(.004,.028,.085),vec3(.014,.11,.22),smoothstep(.28,.5,h));
+    float lat=abs(p.y);
+    vec3 landc=mix(vec3(.045,.11,.04),vec3(.26,.21,.12),smoothstep(.56,.70,h)); landc=mix(landc,vec3(.34,.32,.29),smoothstep(.68,.8,h));
+    landc=mix(landc,vec3(.82,.86,.9),smoothstep(.84,.96,lat+(h-.5)*.3));
+    vec3 base=mix(ocean,landc,land);
+    vec3 n=normalize(vNw); vec3 L=normalize(uSun);
+    float d=dot(n,L); float day=smoothstep(-.06,.32,d);
+    vec3 col=base*(.03+day*1.05);
+    vec3 V=normalize(cameraPosition-vW); vec3 Hh=normalize(L+V);
+    col+=(1.-land)*pow(max(dot(n,Hh),0.),70.)*.55*day;
+    float city=smoothstep(.60,.78,fbm(p*15.+3.))*land*(1.-smoothstep(-.02,.2,d));
+    col+=vec3(1.,.70,.32)*city*.95*(1.-uThreat*.75);
+    float tw=exp(-pow((d)*5.,2.))*.35; col+=vec3(.9,.35,.15)*tw*(1.-land*.3)*.35;
+    float cr=smoothstep(.60,.66,fbm(p*6.5+vec3(uTime*.015)));
+    float cr2=smoothstep(.70,.74,fbm(p*14.+7.));
+    col+=vec3(1.,.3,.05)*(cr*.9+cr2*.8)*uThreat*(.55+.45*(1.-day));
+    col*=1.-uThreat*.28;`;
+  const rogueBody = `
+    vec3 p=normalize(vPos); float h=fbm(p*2.6+4.);
+    vec3 rock=mix(vec3(.035,.025,.03),vec3(.16,.09,.07),smoothstep(.35,.7,h));
+    rock=mix(rock,vec3(.28,.2,.16),smoothstep(.68,.85,fbm(p*9.)));
+    vec3 n=normalize(vNw); vec3 L=normalize(uSun); float d=dot(n,L); float day=smoothstep(-.05,.35,d);
+    vec3 col=rock*(.05+day*1.0);
+    float cr=smoothstep(.58,.64,fbm(p*5.2+vec3(uTime*.01))); float cr2=smoothstep(.68,.73,fbm(p*12.+2.));
+    col+=vec3(1.,.28,.05)*(cr*1.6+cr2*1.1)*(.8+.3*sin(uTime*1.3+h*9.));
+    float rim=pow(1.-max(dot(n,normalize(cameraPosition-vW)),0.),3.); col+=vec3(.9,.22,.08)*rim*.35;`;
+  const mkU = (seed) => ({ uSun: { value: SUN }, uTime: { value: 0 }, uThreat: { value: 0 }, uBreak: { value: 0 }, uSeed: { value: seed } });
+  const mkMat = (u, body) => new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, vertexShader: planetVS, fragmentShader: `${planetHead} void main(){ ${dissolveGLSL} ${body} ${tailGLSL} }` });
+  const seg = small ? 64 : 112;
+  const planetU = mkU(0), rogueU = mkU(9.3);
+  const earthG = new THREE.Group(), rogueG = new THREE.Group();
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(R, seg, seg), mkMat(planetU, earthBody)); earthG.add(planet);
+  const rogue = new THREE.Mesh(new THREE.SphereGeometry(RB, seg, seg), mkMat(rogueU, rogueBody)); rogueG.add(rogue);
+  const cloudU = { uSun: { value: SUN }, uTime: { value: 0 }, uThreat: { value: 0 }, uFade: { value: 1 } };
   const clouds = new THREE.Mesh(new THREE.SphereGeometry(R * 1.012, 64, 64), new THREE.ShaderMaterial({
     uniforms: cloudU, transparent: true, depthWrite: false,
     vertexShader: `varying vec3 vPos; varying vec3 vNw; void main(){ vPos=position; vNw=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: `uniform vec3 uSun; uniform float uTime; uniform float uThreat; varying vec3 vPos; varying vec3 vNw; ${noiseGLSL}
+    fragmentShader: `uniform vec3 uSun; uniform float uTime; uniform float uThreat; uniform float uFade; varying vec3 vPos; varying vec3 vNw; ${noiseGLSL}
       void main(){ vec3 p=normalize(vPos); float c=fbm(p*3.4+vec3(uTime*.012,0.,uTime*.006)); c=smoothstep(.56,.84,c);
         float d=smoothstep(-.08,.35,dot(normalize(vNw),normalize(uSun)));
         vec3 col=mix(vec3(.92),vec3(.16,.045,.04),uThreat*.92)*(.03+d);
-        gl_FragColor=vec4(col,c*.62*(.3+.7*d));
+        gl_FragColor=vec4(col,c*.62*(.3+.7*d)*uFade);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
   }));
-  scene.add(clouds);
-  const atmoU = { uThreat: { value: 0 } };
-  const atmo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.085, 64, 64), new THREE.ShaderMaterial({
-    uniforms: atmoU, transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
-    vertexShader: `varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: `uniform float uThreat; varying vec3 vN; void main(){ float i=pow(max(.70-dot(vN,vec3(0.,0.,1.)),0.),3.2);
-      vec3 c=mix(vec3(.22,.5,1.),vec3(1.,.12,.08),uThreat); gl_FragColor=vec4(c*i*1.35,1.); }`,
-  }));
-  scene.add(atmo);
+  earthG.add(clouds);
+  const mkAtmo = (rad, col, threat) => {
+    const u = { uThreat: { value: threat }, uFade: { value: 1 }, uCol: { value: new THREE.Color(...col) } };
+    const m = new THREE.Mesh(new THREE.SphereGeometry(rad, 64, 64), new THREE.ShaderMaterial({
+      uniforms: u, transparent: true, side: THREE.BackSide, blending: THREE.AdditiveBlending, depthWrite: false,
+      vertexShader: `varying vec3 vN; void main(){ vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+      fragmentShader: `uniform float uThreat; uniform float uFade; uniform vec3 uCol; varying vec3 vN; void main(){ float i=pow(max(.70-dot(vN,vec3(0.,0.,1.)),0.),3.2);
+        vec3 c=mix(uCol,vec3(1.,.12,.08),uThreat); gl_FragColor=vec4(c*i*1.35*uFade,1.); }`,
+    }));
+    return { u, m };
+  };
+  const atmoA = mkAtmo(R * 1.085, [.22, .5, 1], 0), atmoB = mkAtmo(RB * 1.09, [1, .22, .08], 0);
+  earthG.add(atmoA.m); rogueG.add(atmoB.m);
+  /* molten cores revealed as the shells break up */
+  const coreGlow = glow("rgba(255,210,140,1)", "rgba(255,80,20,.5)");
+  const coreMat = () => new THREE.ShaderMaterial({ uniforms: { uTime: planetU.uTime }, vertexShader: `varying vec3 vPos; void main(){ vPos=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
+    fragmentShader: `uniform float uTime; varying vec3 vPos; ${noiseGLSL}
+      void main(){ float n=fbm(normalize(vPos)*4.+uTime*.15); float m=fbm(normalize(vPos)*9.-uTime*.1);
+        vec3 c=mix(vec3(.55,.05,.0),vec3(1.,.45,.08),smoothstep(.25,.65,n)); c=mix(c,vec3(1.,.9,.6),smoothstep(.55,.8,m)*.8); c*=.75+n*.8;
+        gl_FragColor=vec4(c*1.3,1.); #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }` });
+  const mkCore = () => {
+    const g = new THREE.Group(), m = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), coreMat());
+    const s = sprite(coreGlow, 0xffffff, 3.4, 0); g.add(m, s); g.visible = false; g.userData.s = s; return g;
+  };
+  const coreA = mkCore(), coreB = mkCore(); earthG.add(coreA); rogueG.add(coreB);
+  scene.add(earthG, rogueG);
 
   /* moon */
   const moonTex = (() => {
@@ -335,75 +375,30 @@ function initScene() {
   const moon = new THREE.Mesh(new THREE.SphereGeometry(2.7, 64, 64), new THREE.MeshStandardMaterial({ map: moonTex, roughness: 1, metalness: 0, bumpMap: moonTex, bumpScale: 2.2 }));
   scene.add(moon);
 
-  /* fleet */
-  const shipMat = new THREE.MeshStandardMaterial({ color: 0x15171d, metalness: .85, roughness: .32, emissive: 0x250306, emissiveIntensity: .8 });
-  const trailTex = (() => {
-    const cv = document.createElement("canvas"); cv.width = 64; cv.height = 256; const g = cv.getContext("2d");
-    const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "rgba(255,90,40,0)"); gr.addColorStop(1, "rgba(255,170,110,1)");
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 256);
-    g.globalCompositeOperation = "destination-in";
-    const hz = g.createLinearGradient(0, 0, 64, 0); hz.addColorStop(0, "rgba(0,0,0,0)"); hz.addColorStop(.5, "rgba(0,0,0,1)"); hz.addColorStop(1, "rgba(0,0,0,0)");
-    g.fillStyle = hz; g.fillRect(0, 0, 64, 256); return new THREE.CanvasTexture(cv);
-  })();
-  const redGlow = glow("rgba(255,80,50,1)", "rgba(255,40,30,.4)");
-  const ships = [];
-  const NS = small ? 9 : 16;
-  const shipGeo = (() => {
-    const body = new THREE.ConeGeometry(.42, 3.6, 4); body.rotateX(Math.PI / 2);
-    const wing = new THREE.BoxGeometry(3, .07, 1); wing.translate(0, 0, -.7);
-    const fin = new THREE.BoxGeometry(.07, .7, .9); fin.translate(0, .3, -1.1);
-    return [body, wing, fin];
-  })();
-  for (let i = 0; i < NS; i++) {
-    const g = new THREE.Group();
-    shipGeo.forEach((geo) => g.add(new THREE.Mesh(geo, shipMat)));
-    const eng = sprite(redGlow, 0xffffff, 2.4, .95); eng.position.z = -1.9; g.add(eng);
-    [-1.5, 1.5].forEach((x) => { const l = sprite(redGlow, 0xffffff, .55, 1); l.position.set(x, 0, -.9); g.add(l); });
-    const tg = new THREE.PlaneGeometry(.55, 22); tg.rotateX(-Math.PI / 2); tg.translate(0, 0, -11 - 1.8);
-    const tr = new THREE.Mesh(tg, new THREE.MeshBasicMaterial({ map: trailTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, opacity: .8 }));
-    g.add(tr);
-    const sc = .7 + Math.random() * .7; g.scale.setScalar(sc);
-    const a = Math.random() * 6.283;
-    const start = new THREE.Vector3(70 + Math.random() * 60, -30 + Math.random() * 70, -150 - Math.random() * 90);
-    const dir = new THREE.Vector3(.25 + Math.random() * .85, -.35 + Math.random() * .9, -.25 + Math.random() * .85).normalize();
-    const end = dir.clone().multiplyScalar(17 + Math.random() * 12);
-    ships.push({ g, start, end, a, k: i / NS, wob: Math.random() * 6.283, trail: tr });
-    scene.add(g);
-  }
+  /* debris: rock chunks + glowing embers thrown out by the collision */
+  const ND = small ? 260 : 650, NE = small ? 140 : 340;
+  const dGeo = new THREE.IcosahedronGeometry(1, 0);
+  const rockMesh = new THREE.InstancedMesh(dGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .95, metalness: 0, flatShading: true }), ND);
+  const emberMesh = new THREE.InstancedMesh(dGeo, new THREE.MeshBasicMaterial({ color: 0xffa040 }), NE);
+  rockMesh.frustumCulled = emberMesh.frustumCulled = false; rockMesh.visible = emberMesh.visible = false;
+  const deb = Array.from({ length: ND }, (_, i) => {
+    const th = Math.random() * 6.283, ph = Math.acos(2 * Math.random() - 1);
+    const d = new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.sin(ph) * Math.sin(th) * .8, Math.cos(ph)).normalize();
+    const big = Math.random() < .08, fromA = Math.random() < .5;
+    const c = fromA ? new THREE.Color().setHSL(.07 + Math.random() * .1, .12, .1 + Math.random() * .14) : new THREE.Color().setHSL(.02 + Math.random() * .03, .35, .06 + Math.random() * .1);
+    rockMesh.setColorAt(i, c);
+    return { d, sp: 6 + Math.pow(Math.random(), 1.6) * 72, sz: big ? .8 + Math.random() * 1.3 : .1 + Math.random() * .45,
+      ax: new THREE.Vector3(Math.random() - .5, Math.random() - .5, Math.random() - .5).normalize(), rs: (Math.random() - .5) * 3,
+      off: d.clone().multiplyScalar(1 + Math.random() * 8) };
+  });
+  scene.add(rockMesh, emberMesh);
+  const dummy = new THREE.Object3D(), impact = new THREE.Vector3();
 
-  /* mothership */
-  const mother = new THREE.Group();
-  {
-    const hull = new THREE.Mesh(new THREE.SphereGeometry(8, 64, 32), shipMat); hull.scale.set(1, .2, 1); mother.add(hull);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(10.5, .55, 14, 96), shipMat); ring.rotation.x = Math.PI / 2; mother.add(ring);
-    const spikeG = new THREE.ConeGeometry(.55, 4.6, 6); spikeG.translate(0, 2.3, 0);
-    for (let i = 0; i < 16; i++) {
-      const a = i / 16 * 6.283, s = new THREE.Mesh(spikeG, shipMat);
-      s.position.set(Math.cos(a) * 10.6, 0, Math.sin(a) * 10.6); s.rotation.z = -Math.cos(a) * 1.15; s.rotation.x = Math.sin(a) * 1.15; mother.add(s);
-    }
-    const core = new THREE.Mesh(new THREE.SphereGeometry(1.7, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff2a38 })); core.position.y = -1.9; mother.add(core);
-    const cg = sprite(redGlow, 0xffffff, 26, .95); cg.position.y = -1.9; mother.add(cg);
-    const lg = new THREE.BufferGeometry(), lp = [];
-    for (let i = 0; i < 72; i++) { const a = i / 72 * 6.283; lp.push(Math.cos(a) * 10.6, .1, Math.sin(a) * 10.6); }
-    lg.setAttribute("position", new THREE.Float32BufferAttribute(lp, 3));
-    mother.add(new THREE.Points(lg, new THREE.PointsMaterial({ color: 0xff3a3a, size: 3, sizeAttenuation: false })));
-    mother.userData.core = core; mother.userData.cg = cg;
-  }
-  scene.add(mother);
+  /* impact flash + shockwaves */
+  const impactGlow = sprite(glow("rgba(255,235,200,1)", "rgba(255,110,40,.6)"), 0xffffff, 20, 0); scene.add(impactGlow);
+  const mkRing = (c) => { const m = new THREE.Mesh(new THREE.RingGeometry(.975, 1, 128), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })); m.visible = false; scene.add(m); return m; };
+  const shock = mkRing(0xff7a3a), shock2 = mkRing(0xffd2a0);
 
-  /* beam + impact */
-  const beamU = { uI: { value: 0 }, uTime: { value: 0 } };
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.5, 4.2, 1, 32, 1, true), new THREE.ShaderMaterial({
-    uniforms: beamU, transparent: true, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false,
-    vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader: `uniform float uI; uniform float uTime; varying vec2 vUv;
-      void main(){ float f=.55+.45*sin(vUv.y*60.-uTime*14.); float e=pow(1.-abs(vUv.x-.5)*0., 1.);
-        float a=uI*(.35+.65*vUv.y)*(.6+.4*f); gl_FragColor=vec4(vec3(1.,.2,.14)*(1.4+vUv.y),a*.8); }`,
-  }));
-  beam.visible = false; scene.add(beam);
-  const impactGlow = sprite(glow("rgba(255,170,120,1)", "rgba(255,50,30,.55)"), 0xffffff, 12, 0); scene.add(impactGlow);
-  const shock = new THREE.Mesh(new THREE.RingGeometry(.9, 1, 96), new THREE.MeshBasicMaterial({ color: 0xff3a22, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }));
-  scene.add(shock);
 
   /* camera path */
   const camCurve = new THREE.CatmullRomCurve3([
@@ -428,54 +423,52 @@ function initScene() {
     const target = FORCE_P ?? clamp(mapP(FORCE_Y ?? scrollY));
     state.p = target; state.sp += (target - state.sp) * (1 - Math.exp(-dt * (reduce ? 20 : 3.2)));
     const p = state.sp;
-    const threat = sstep(.46, .68, p) * (1 - sstep(.8, 1, p) * .55);
-    const hit = bump(.6, .66, .76, .82, p);
-    const shake = bump(.63, .68, .72, .8, p) * (reduce ? 0 : 1);
+    const threat = sstep(.4, .62, p) * (1 - sstep(.8, 1, p) * .5);
+    const flash = bump(.595, .625, .65, .78, p);
+    const shake = bump(.6, .64, .7, .86, p) * (reduce ? 0 : 1);
+    const f = Math.pow(sstep(.12, .62, p), 1.5), s = sstep(.62, 1, p), brk = sstep(.62, .82, p) * .96;
+    const fade = 1 - sstep(.62, .72, p);
 
-    planetU.uTime.value = t; planetU.uThreat.value = threat; cloudU.uTime.value = t; cloudU.uThreat.value = threat; atmoU.uThreat.value = threat;
-    planet.rotation.y = t * .018 + p * .5; clouds.rotation.y = planet.rotation.y * 1.12;
+    /* the two worlds: B falls in from the deep, hits A, both shatter */
+    earthG.position.copy(dirB).multiplyScalar(-5 * s);
+    rogueG.position.lerpVectors(bStart, bContact, f).addScaledVector(dirB, 9 * s);
+    earthG.scale.setScalar(1 + brk * .05); rogueG.scale.setScalar(1 + brk * .06);
+    planetU.uTime.value = t; planetU.uThreat.value = threat; planetU.uBreak.value = brk;
+    rogueU.uTime.value = t; rogueU.uBreak.value = brk;
+    cloudU.uTime.value = t; cloudU.uThreat.value = threat; cloudU.uFade.value = fade;
+    atmoA.u.uThreat.value = threat; atmoA.u.uFade.value = fade; atmoB.u.uFade.value = fade * (.4 + .6 * f);
+    planet.rotation.y = t * .018 + p * .5; clouds.rotation.y = planet.rotation.y * 1.12; rogue.rotation.y = -t * .02 - p * .4;
+    const cs = 1 - sstep(.92, 1, p) * .75, cg = sstep(.63, .7, p) * (1 - sstep(.92, 1, p));
+    coreA.visible = coreB.visible = brk > .01;
+    coreA.scale.setScalar(R * .6 * (1 + s * .35) * cs); coreB.scale.setScalar(RB * .6 * (1 + s * .35) * cs);
+    coreA.userData.s.material.opacity = coreB.userData.s.material.opacity = cg;
+    impact.lerpVectors(earthG.position, rogueG.position, R / (R + RB));
 
-    /* moon */
+    /* moon is thrown clear */
     const ma = 3.3 + t * .02 + p * .25;
     moon.position.set(Math.cos(ma) * 34, 3 + Math.sin(ma * 1.3) * 3, Math.sin(ma) * 34 - 6); moon.rotation.y = t * .01;
+    tmp.copy(moon.position).normalize(); moon.position.addScaledVector(tmp, s * 150);
 
-    /* fleet */
-    const out = sstep(.9, 1, p);
-    ships.forEach((s, i) => {
-      const a0 = .16 + s.k * .22, tt = sstep(a0, a0 + .34, p);
-      s.g.position.lerpVectors(s.start, s.end, tt);
-      s.g.position.x += Math.sin(t * .8 + s.wob) * .6 * tt; s.g.position.y += Math.cos(t * .6 + s.wob) * .5 * tt;
-      if (out > 0) s.g.position.lerp(s.start, out);
-      tmp.copy(s.end).sub(s.start).normalize().multiplyScalar(out > 0 ? -1 : 1);
-      look.copy(s.g.position).add(tmp);
-      s.g.lookAt(look);
-      s.trail.material.opacity = .85 * (1 - tt * .55) * (out > 0 ? 1 : 1);
-      s.trail.scale.z = 1 - tt * .45;
-    });
+    /* debris field */
+    const ex = clamp((p - .622) / .378), ease = 1 - Math.pow(1 - ex, 2.4), vis = sstep(0, .03, ex);
+    rockMesh.visible = emberMesh.visible = ex > 0;
+    if (ex > 0) {
+      for (let i = 0; i < ND; i++) {
+        const d = deb[i];
+        dummy.position.copy(impact).add(d.off).addScaledVector(d.d, d.sp * ease);
+        dummy.quaternion.setFromAxisAngle(d.ax, d.rs * ex * 14 + i);
+        dummy.scale.setScalar(d.sz * vis); dummy.updateMatrix(); rockMesh.setMatrixAt(i, dummy.matrix);
+        if (i < NE) { dummy.scale.setScalar(d.sz * .45 * vis * (1 - sstep(.45, 1, ex))); dummy.updateMatrix(); emberMesh.setMatrixAt(i, dummy.matrix); }
+      }
+      rockMesh.instanceMatrix.needsUpdate = emberMesh.instanceMatrix.needsUpdate = true;
+    }
 
-    /* mothership */
-    const arrive = sstep(.3, .62, p), leave = sstep(.88, 1, p);
-    mother.position.set(120, 40, -220).lerp(tmp.set(24, 12, 2), arrive).lerp(tmp.set(130, 50, -260), leave);
-    mother.rotation.y = t * .06; mother.rotation.z = Math.sin(t * .3) * .04;
-    const msc = 1.15; mother.scale.setScalar(msc);
-    mother.userData.cg.material.opacity = .6 + .4 * Math.sin(t * 3) * .5 + hit * .4;
-
-    /* beam / impact */
-    const bI = bump(.58, .64, .78, .84, p);
-    beam.visible = bI > .01;
-    const shipDir = mother.position.clone().normalize();
-    const surf = shipDir.clone().multiplyScalar(R * 1.01);
-    const from = mother.position.clone().add(new THREE.Vector3(0, -2, 0));
-    const len = from.distanceTo(surf);
-    beam.position.copy(from).add(surf).multiplyScalar(.5);
-    beam.quaternion.setFromUnitVectors(up, from.clone().sub(surf).normalize());
-    beam.scale.set(1, len, 1);
-    beamU.uI.value = bI * (.8 + .2 * Math.sin(t * 22)); beamU.uTime.value = t;
-    impactGlow.position.copy(surf); impactGlow.material.opacity = bI * (.7 + hit * .3 + .15 * Math.sin(t * 30)); const ig = 9 + hit * 10; impactGlow.scale.set(ig, ig, 1);
-    const ss = clamp((p - .66) / .14);
-    shock.visible = ss > 0 && ss < 1; shock.position.copy(surf); shock.lookAt(surf.clone().multiplyScalar(2));
-    shock.scale.setScalar(1 + ss * 22); shock.material.opacity = (1 - ss) * .9;
-    hotLight.position.copy(mother.position).add(new THREE.Vector3(0, -4, 0)); hotLight.intensity = (.4 + bI * 5) * 40;
+    /* flash + shockwaves + light */
+    impactGlow.position.copy(impact); impactGlow.material.opacity = flash; const ig = 20 + flash * 70 + s * 24; impactGlow.scale.set(ig, ig, 1);
+    const ss = clamp((p - .62) / .16), ss2 = clamp((p - .64) / .22);
+    shock.visible = ss > 0 && ss < 1; shock.position.copy(impact); shock.lookAt(camera.position); shock.scale.setScalar(1 + ss * 70); shock.material.opacity = (1 - ss) * .85;
+    shock2.visible = ss2 > 0 && ss2 < 1; shock2.position.copy(impact); shock2.lookAt(camera.position); shock2.scale.setScalar(1 + ss2 * 110); shock2.material.opacity = (1 - ss2) * .45;
+    hotLight.position.copy(impact); hotLight.intensity = (flash * 6 + brk * 1.2 + threat * .3) * 40;
     redNeb.material.opacity = threat * .38;
     sunSprite.material.opacity = .9 - threat * .35;
 
@@ -484,14 +477,14 @@ function initScene() {
     camera.position.x += Math.sin(t * .31) * .35; camera.position.y += Math.cos(t * .27) * .25;
     if (shake) { camera.position.x += (Math.random() - .5) * shake * 1.1; camera.position.y += (Math.random() - .5) * shake * 1.1; camera.position.z += (Math.random() - .5) * shake * .6; }
     camera.lookAt(look);
-    camera.fov = 46 + hit * 6; camera.updateProjectionMatrix();
+    camera.fov = 46 + flash * 6; camera.updateProjectionMatrix();
     renderer.render(scene, camera);
 
     /* HUD */
     document.body.style.setProperty("--threat", threat.toFixed(3));
     $("meter").style.width = (threat * 100).toFixed(0) + "%";
     $("tLevel").textContent = levels[threat < .12 ? 0 : threat < .45 ? 1 : threat < .8 ? 2 : 3];
-    $("tRange").textContent = "RANGE " + Math.round(384400 * (1 - p * .96)).toLocaleString("en-US") + " KM";
+    $("tRange").textContent = p < .62 ? "SEPARATION " + Math.round(rogueG.position.distanceTo(earthG.position) * 12000).toLocaleString("en-US") + " KM" : p < .7 ? "CONTACT" : "DEBRIS FIELD EXPANDING";
     $("hint").style.opacity = scrollY > 60 ? 0 : 1;
   }
   frame();
