@@ -3,6 +3,13 @@
   "role": "B.Tech Computer Science Student",
   "badge": "IIIT Nagpur · Class of 2028",
   "tagline": "Hackathon team lead and full-stack builder with a strong interest in ML and GenAI. Top 5 at India Innovates 2026.",
+  "heroNow": "Now building: BizPilot and StockAgent",
+  "heroStats": [
+    { "value": 5, "label": "Hackathons" },
+    { "value": 5, "label": "Projects built" },
+    { "value": 1631, "label": "LeetCode rating" },
+    { "value": 1562, "label": "CodeChef max rating" }
+  ],
   "location": "Nagpur, India",
   "email": "palakdeep8055@gmail.com",
   "availability": "Pre-final year B.Tech CSE student at IIIT Nagpur, expected graduation June 2028. Open to internship opportunities.",

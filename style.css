@@ -988,3 +988,32 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(hover:none){.card:hover,.tile:hover,.ach-card:hover,.rcard:hover,.num:hover{box-shadow:none}}
 @media(min-width:901px){.nav nav{top:auto}}
 .hero-panel{background:rgba(255,255,255,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+
+/* =====================================================================
+   v7: hero extras (now-building pill, stats strip)
+   ===================================================================== */
+.hero{grid-template-rows:1fr auto;align-items:center;row-gap:34px}
+.hero-copy,.hero-art{align-self:center}
+.badgerow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:26px}
+.badgerow .badge{margin-bottom:0}
+.nowpill{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:#1d4f91;background:rgba(0,113,227,.08);border:1px solid rgba(0,113,227,.2);padding:7px 15px;border-radius:980px}
+.nowpill i{width:8px;height:8px;border-radius:50%;background:var(--blue);animation:pulseB 2s infinite}
+.nowpill em{font-style:normal}
+@keyframes pulseB{0%{box-shadow:0 0 0 0 rgba(0,113,227,.55)}70%,100%{box-shadow:0 0 0 9px rgba(0,113,227,0)}}
+.hero-stats{grid-column:1/-1;align-self:end;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.82);border:1px solid rgba(0,0,0,.07);border-radius:24px;box-shadow:0 14px 34px rgba(0,0,0,.05)}
+.hero-stats div{padding:20px 26px;border-left:1px solid rgba(0,0,0,.07);transition:background .25s}
+.hero-stats div:first-child{border-left:0}
+.hero-stats div:hover{background:rgba(0,113,227,.04)}
+.hero-stats b{display:block;font-size:clamp(26px,2.8vw,38px);letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.hero-stats span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.hero-stats div:hover b{color:var(--blue)}
+.scrollcue{display:none}
+@media(max-width:1100px){.hero{row-gap:20px}}
+@media(max-width:720px){
+  .hero-stats{grid-template-columns:1fr 1fr;border-radius:20px}
+  .hero-stats div{padding:14px 16px}
+  .hero-stats div:nth-child(3){border-left:0}
+  .hero-stats div:nth-child(n+3){border-top:1px solid rgba(0,0,0,.07)}
+  .hero-stats b{font-size:24px}
+  .nowpill{font-size:12px}
+}
