@@ -23,7 +23,9 @@ http.createServer((req, res) => {
     });
     return;
   }
-  const file = path.join(__dirname, url === "/" ? "index.html" : decodeURIComponent(url));
+  let rel = url === "/" ? "index.html" : decodeURIComponent(url);
+  if (!path.extname(rel) && fs.existsSync(path.join(__dirname, rel + ".html"))) rel += ".html"; // mimic Vercel cleanUrls
+  const file = path.join(__dirname, rel);
   if (!file.startsWith(__dirname) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; return res.end("Not found"); }
   res.setHeader("Content-Type", types[path.extname(file)] || "application/octet-stream");
   fs.createReadStream(file).pipe(res);
