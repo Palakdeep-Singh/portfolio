@@ -1076,3 +1076,21 @@ html,body{max-width:100%;overflow-x:hidden}
 .js:not(.ready) main,.js:not(.ready) #navLinks,.js:not(.ready) #railL,.js:not(.ready) #railR,.js:not(.ready) footer{opacity:0;visibility:hidden}
 .js:not(.ready) .rise{animation:none}
 main,#navLinks,#railL,#railR,footer{transition:opacity .4s ease}
+
+/* roadmap details: floating card right under the clicked bubble (bottom sheet on phones) */
+.hroad .rpop{position:absolute;z-index:30;width:min(600px,100%);animation:rcin .25s ease}
+.hroad .rpop[hidden]{display:none}
+.rpop .rcard{width:100%;max-width:none;height:auto!important;margin:0!important;padding:26px 28px 24px;border-radius:24px;overflow:auto;max-height:min(72vh,560px);display:flex;box-shadow:0 30px 70px rgba(0,0,0,.22),0 0 0 1px rgba(0,0,0,.06);animation:none}
+.rpop .rcard[hidden]{display:none!important}
+.rpop .rcard h3{font-size:clamp(21px,2vw,26px);margin-bottom:10px}
+.rpop .rcard p.rtext{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:15.5px;max-width:none}
+.rpop .rextra{display:block}
+.rpop .rtop{padding-right:40px}
+.rclose{position:absolute;top:12px;right:14px;z-index:3;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:22px;line-height:1;cursor:pointer;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0 0 2px}
+.rclose:hover{background:#fff;transform:scale(1.08)}
+@media(max-width:720px){
+  .hroad .rpop{position:fixed;left:10px!important;right:10px;bottom:10px;top:auto!important;width:auto!important;z-index:41}
+  .rpop .rcard{max-height:72vh;padding:22px 18px 20px}
+  .hroad.popopen::after{content:"";position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40}
+}
+@media(max-width:720px){html.popopen #fab{display:none}}
