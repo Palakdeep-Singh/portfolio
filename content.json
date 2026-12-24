@@ -17,13 +17,13 @@
     { "label": "LinkedIn", "url": "https://linkedin.com/in/palakdeep-singh" }
   ],
   "education": [
-    { "degree": "B.Tech in Computer Science and Engineering, CGPA 9.05 (current)", "school": "Indian Institute of Information Technology Nagpur (IIIT Nagpur)", "period": "2024 – June 2028" },
+    { "degree": "B.Tech in Computer Science and Engineering, CGPA 8.82 (current)", "school": "Indian Institute of Information Technology Nagpur (IIIT Nagpur)", "period": "2024 – June 2028" },
     { "degree": "Senior Secondary, CBSE, 94.2%", "school": "CBSE Board", "period": "2023" },
     { "degree": "Secondary, CBSE, 92.4%", "school": "CBSE Board", "period": "2021" }
   ],
   "highlights": [
     { "label": "Institute", "value": "IIIT Nagpur", "sub": "Indian Institute of Information Technology Nagpur", "tint": "lavender" },
-    { "label": "CGPA", "value": "9.05", "sub": "B.Tech CSE, current", "tint": "sky" },
+    { "label": "CGPA", "value": "8.82", "sub": "B.Tech CSE, current", "tint": "sky" },
     { "label": "Graduating", "value": "June 2028", "sub": "Pre-final year", "tint": "peach" },
     { "label": "Hackathons", "value": "Top 5", "sub": "India Innovates 2026, among 1000+ teams", "tint": "mint" }
   ],
@@ -437,10 +437,10 @@
             "result": "Moved to CSE Core on merit",
             "stats": [
               { "value": "9.2", "label": "First-year GPA" },
-              { "value": "9.05", "label": "Current CGPA" }
+              { "value": "8.82", "label": "Current CGPA" }
             ],
             "summary": [
-              "I scored a 9.2 GPA in my first year at IIIT Nagpur. On the strength of that result I switched from CSE (HCI-GT) to CSE Core on merit. My CGPA is currently 9.05."
+              "I scored a 9.2 GPA in my first year at IIIT Nagpur. On the strength of that result I switched from CSE (HCI-GT) to CSE Core on merit. My CGPA is currently 8.82."
             ],
             "journey": [
               { "when": "2024", "text": "Started the B.Tech at IIIT Nagpur in CSE (HCI-GT)." },
@@ -492,7 +492,7 @@
           "text": "A strong first year earned a move from CSE (HCI-GT) to CSE Core on merit.",
           "stats": [
             { "value": "9.2", "label": "First-year GPA" },
-            { "value": "9.05", "label": "Current CGPA" }
+            { "value": "8.82", "label": "Current CGPA" }
           ],
           "points": [
             "Scored a 9.2 GPA in the first year",
@@ -657,9 +657,9 @@
           "title": "Pre-final year, looking ahead",
           "tint": "lavender",
           "current": true,
-          "text": "Studying at IIIT Nagpur with a 9.05 CGPA, a growing set of projects, and a record of hackathon results.",
+          "text": "Studying at IIIT Nagpur with a 8.82 CGPA, a growing set of projects, and a record of hackathon results.",
           "stats": [
-            { "value": "9.05", "label": "CGPA" },
+            { "value": "8.82", "label": "CGPA" },
             { "value": "1631", "label": "LeetCode rating" },
             { "value": "1562", "label": "CodeChef max rating" }
           ],
@@ -693,7 +693,7 @@
       "items": [
         { "value": 1631, "label": "LeetCode rating", "sub": "CodeChef max rating 1562" },
         { "value": 5, "label": "Hackathons", "sub": "IEEE GenAI, India Innovates, SIH, Flipkart Grid, Adobe" },
-        { "value": 9.05, "decimals": 2, "label": "Current CGPA", "sub": "B.Tech CSE, IIIT Nagpur" }
+        { "value": 8.82, "decimals": 2, "label": "Current CGPA", "sub": "B.Tech CSE, IIIT Nagpur" }
       ]
     },
     {
@@ -706,12 +706,12 @@
         { "label": "Based in", "value": "Nagpur, India" },
         { "label": "Studying", "value": "B.Tech CSE, IIIT Nagpur" },
         { "label": "Graduating", "value": "June 2028" },
-        { "label": "CGPA", "value": "9.05 (current)" },
+        { "label": "CGPA", "value": "8.82 (current)" },
         { "label": "Works in", "value": "C, C++, Java, Python, JavaScript" },
         { "label": "Looking for", "value": "Internship opportunities" }
       ],
       "paragraphs": [
-        "I'm Palakdeep, a pre-final year Computer Science and Engineering student at IIIT Nagpur with a CGPA of 9.05. I build full-stack products and machine learning tools, and I enjoy leading small teams under hackathon deadlines.",
+        "I'm Palakdeep, a pre-final year Computer Science and Engineering student at IIIT Nagpur with a CGPA of 8.82. I build full-stack products and machine learning tools, and I enjoy leading small teams under hackathon deadlines.",
         "In 2026 I led a team of 5 to Round 3 of the IEEE GenAI Hackathon (275 teams, 57 countries) and a team to the Top 5 at India Innovates 2026, working with Delhi government officials. I also practise competitive programming (LeetCode rating 1631).",
         "I'm looking for internship opportunities where I can keep learning while shipping real work."
       ]
