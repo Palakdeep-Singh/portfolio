@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>document.documentElement.classList.add("js");window.__content=fetch("content.json").then(function(r){return r.json()})</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Palakdeep | B.Tech CSE Student at IIIT Nagpur</title>
@@ -21,6 +20,8 @@
 <body>
   <noscript><div style="padding:120px 24px;max-width:700px;margin:0 auto;font:18px/1.6 system-ui"><h1>Palakdeep</h1><p>B.Tech Computer Science student at IIIT Nagpur (class of 2028). Top 5 at India Innovates 2026; IEEE GenAI research lead; Smart India Hackathon team (SATQuery).</p><p><a href="https://github.com/palakdeep-singh">GitHub</a> · <a href="https://linkedin.com/in/palakdeep-singh">LinkedIn</a> · palakdeep8055@gmail.com</p><p>Please enable JavaScript to view the full portfolio.</p></div></noscript>
   <div class="progress" id="progress"></div>
+  <div class="sidefx" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i></div>
+  <canvas id="bg" class="bgfx" aria-hidden="true"></canvas>
 
   <header class="nav" id="nav">
     <div class="nav-in">
@@ -38,13 +39,13 @@
     <section class="hero wrap" id="intro">
       <div class="hero-panel" aria-hidden="true"><i class="dots"></i></div>
       <div class="hero-copy">
-        <div class="badgerow rise"><span class="badge" id="heroBadge">IIIT Nagpur · Class of 2028</span></div>
+        <div class="badgerow rise"><span class="badge" id="heroBadge"></span><span class="nowpill" id="heroNow"><i></i><em></em></span></div>
         <h1 class="rise" id="typed"><span id="typedText"></span><i class="caret"></i></h1>
-        <p class="role rise" id="heroRole">B.Tech Computer Science Student</p>
-        <p class="lede rise" id="heroTag">Hackathon team lead and full-stack builder with a strong interest in ML and GenAI. Top 5 at India Innovates 2026.</p>
+        <p class="role rise" id="heroRole"></p>
+        <p class="lede rise" id="heroTag"></p>
         <div class="cta rise">
           <button class="btn primary" id="heroAsk">Ask my assistant</button>
-          <a class="btn ghost" href="#resume">Request resume</a>
+          <a class="btn ghost" href="#resume">Resume</a>
         </div>
         <div class="hero-links rise" id="heroLinks"></div>
       </div>
