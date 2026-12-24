@@ -29,4 +29,4 @@ http.createServer((req, res) => {
   if (!file.startsWith(__dirname) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; return res.end("Not found"); }
   res.setHeader("Content-Type", types[path.extname(file)] || "application/octet-stream");
   fs.createReadStream(file).pipe(res);
-}).listen(3000, () => console.log("Preview at http://localhost:3000"));
+}).listen(process.env.PORT || 3000, () => console.log("Preview running"));

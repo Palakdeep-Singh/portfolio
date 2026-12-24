@@ -153,6 +153,8 @@ async function init() {
     }
   }
 
+  document.documentElement.classList.add("ready");
+
   if ($("resumeActions")) {
     const hasPdf = await exists("resume.pdf");
     $("resumeActions").innerHTML = hasPdf
@@ -412,7 +414,8 @@ function streamText(el, text, onTick) {
   });
 }
 
-init();
+init().catch((e) => { console.error(e); document.documentElement.classList.add("ready"); });
+setTimeout(() => document.documentElement.classList.add("ready"), 4000);
 
 /* Mobile menu + roadmap "Read more" toggles */
 function setupNav() {

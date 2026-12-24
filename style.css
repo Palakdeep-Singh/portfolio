@@ -1071,3 +1071,8 @@ html,body{max-width:100%;overflow-x:hidden}
 /* streaming caret for assistant replies */
 .m.streaming::after{content:"";display:inline-block;width:7px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--blue);border-radius:1px;animation:cblink 1s steps(1) infinite}
 @keyframes cblink{50%{opacity:0}}
+
+/* no flash of empty page: hide until content.json is rendered, then fade in */
+.js:not(.ready) main,.js:not(.ready) #navLinks,.js:not(.ready) #railL,.js:not(.ready) #railR,.js:not(.ready) footer{opacity:0;visibility:hidden}
+.js:not(.ready) .rise{animation:none}
+main,#navLinks,#railL,#railR,footer{transition:opacity .4s ease}
