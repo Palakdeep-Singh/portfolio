@@ -126,7 +126,7 @@ async function init() {
   $("heroRole").textContent = c.role;
   $("heroStats").innerHTML = (c.heroStats || []).map((s) => `<div><b data-count="${esc(s.value)}" data-dec="${esc(s.decimals || 0)}" data-suffix="${esc(s.suffix || "")}">${esc(s.value)}${esc(s.suffix || "")}</b><span>${esc(s.label)}</span></div>`).join("");
   if (!(c.heroStats || []).length) $("heroStats").remove();
-  $("heroLinks").innerHTML = [...c.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <i>↗</i></a>`), `<a href="mailto:${esc(c.email)}">Email <i>↗</i></a>`, `<a href="/cinema">Cinema mode <i>↗</i></a>`].join("");
+  $("heroLinks").innerHTML = [...c.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <i>↗</i></a>`), `<a href="mailto:${esc(c.email)}">Email <i>↗</i></a>`].join("");
   $("heroTag").textContent = c.tagline;
   $("chatTitle").textContent = `${c.name.split(" ")[0]}'s assistant`;
   $("footName").textContent = `© ${new Date().getFullYear()} ${c.name}`;
