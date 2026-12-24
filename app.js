@@ -63,25 +63,22 @@ const RENDERERS = {
 
   roadmap(s, c, n) {
     const items = s.items || [];
+    const cur = Math.max(0, items.findIndex((x) => x.current));
     return `<section id="${esc(s.id)}" class="block wrap">${head(s, n)}
       ${s.intro ? `<p class="lede reveal roadintro">${esc(s.intro)}</p>` : ""}
-      <div class="road">
-        <svg class="roadsvg" aria-hidden="true"><path class="r-base"/><path class="r-inner"/><path class="r-dash"/><path class="r-prog"/><g class="trav"><circle class="glow" r="22"/><circle class="dot" r="10"/></g></svg>
-        ${items.map((x, i) => `
-        <div class="stop ${i % 2 === 0 ? "r" : "l"} ${x.upcoming ? "upcoming" : ""} ${x.current ? "current" : ""}">
-          <div class="rcard reveal ${tint(x.tint, i)}">
-            <div class="rtop"><span class="rkind">${esc(x.kind || "")}</span><span class="rwhen">${esc(x.when)}</span></div>
-            <h3>${esc(x.title)}</h3><p class="rtext">${esc(x.text)}</p>
-            ${(x.stats || []).length ? `<div class="rstats">${x.stats.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : ""}
-            <div class="rextra">${(x.points || []).length ? `<ul class="rpts">${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-            ${(x.tags || []).length ? `<div class="tags rtags">${x.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
-            ${(x.stories || []).length || x.link ? `<div class="ractions">${(x.stories || []).map((st) => `<button type="button" class="rbtn rstory" data-sec="${esc(st.section)}" data-i="${esc(st.index)}">${esc(st.label || "Read the full story")} <i>→</i></button>`).join("")}${x.link && x.link.url ? `<a class="rbtn ghostb" href="${esc(x.link.url)}" target="_blank" rel="noopener">${esc(x.link.label || "Open")} <i>↗</i></a>` : ""}</div>` : ""}</div>
-            ${(x.points || []).length || (x.tags || []).length || (x.stories || []).length || x.link ? `<button type="button" class="rmore" aria-expanded="false"><span>Read more</span> <i>▾</i></button>` : ""}
-          </div>
-          <div class="rmark"><b>${i + 1}</b></div>
-        </div>`).join("")}
-        <div class="rend" aria-hidden="true"><span class="flag"></span></div>
-      </div></section>`;
+      <div class="road hroad" data-cur="${cur}">
+        <svg class="roadsvg" aria-hidden="true"><path class="r-base"/><path class="r-inner"/><path class="r-dash"/><path class="r-prog"/><g class="trav"><circle class="glow" r="15"/><circle class="dot" r="6"/></g></svg>
+        <div class="rnodes">${items.map((x, i) => `<button type="button" class="rnode ${x.upcoming ? "upcoming" : ""} ${x.current ? "current" : ""}" data-i="${i}" aria-controls="rcard${i}" aria-label="${esc(x.title)}, ${esc(x.when)}"><span class="rb"><b>${i + 1}</b></span><span class="rl"><em>${esc(x.when)}</em><strong>${esc(x.title)}</strong></span></button>`).join("")}</div>
+      </div>
+      <div class="rdetails">${items.map((x, i) => `
+        <div class="rcard open ${tint(x.tint, i)} ${x.upcoming ? "upcoming" : ""}" id="rcard${i}" ${i === cur ? "" : "hidden"}>
+          <div class="rtop"><span class="rkind">${esc(x.kind || "")}</span><span class="rwhen">${esc(x.when)}</span></div>
+          <h3>${esc(x.title)}</h3><p class="rtext">${esc(x.text)}</p>
+          ${(x.stats || []).length ? `<div class="rstats">${x.stats.map((m) => `<div><b>${esc(m.value)}</b><span>${esc(m.label)}</span></div>`).join("")}</div>` : ""}
+          <div class="rextra">${(x.points || []).length ? `<ul class="rpts">${x.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+          ${(x.tags || []).length ? `<div class="tags rtags">${x.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+          ${(x.stories || []).length || x.link ? `<div class="ractions">${(x.stories || []).map((st) => `<button type="button" class="rbtn rstory" data-sec="${esc(st.section)}" data-i="${esc(st.index)}">${esc(st.label || "Read the full story")} <i>\u2192</i></button>`).join("")}${x.link && x.link.url ? `<a class="rbtn ghostb" href="${esc(x.link.url)}" target="_blank" rel="noopener">${esc(x.link.label || "Open")} <i>\u2197</i></a>` : ""}</div>` : ""}</div>
+        </div>`).join("")}</div></section>`;
   },
 
   skills(s, c, n) {
@@ -127,7 +124,6 @@ async function init() {
   document.title = `${c.name} · ${c.role}`;
   $("heroBadge").textContent = c.badge || "";
   $("heroRole").textContent = c.role;
-  const now = $("heroNow"); if (c.heroNow) now.querySelector("em").textContent = c.heroNow; else now.remove();
   $("heroStats").innerHTML = (c.heroStats || []).map((s) => `<div><b data-count="${esc(s.value)}" data-dec="${esc(s.decimals || 0)}" data-suffix="${esc(s.suffix || "")}">${esc(s.value)}${esc(s.suffix || "")}</b><span>${esc(s.label)}</span></div>`).join("");
   if (!(c.heroStats || []).length) $("heroStats").remove();
   $("heroLinks").innerHTML = [...c.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} <i>↗</i></a>`), `<a href="mailto:${esc(c.email)}">Email <i>↗</i></a>`, `<a href="/cinema">Cinema mode <i>↗</i></a>`].join("");
@@ -189,42 +185,54 @@ function setupCounters() {
   els.forEach((el) => io.observe(el));
 }
 
-/* Winding road: a path through every stop; a traveller moves along it as you scroll. */
+/* Horizontal winding route: numbered bubbles on a snake path; hover enlarges, click opens the details below. */
 function setupRoads() {
   document.querySelectorAll(".road").forEach((road) => {
-    const svg = road.querySelector("svg"), stops = [...road.querySelectorAll(".stop")];
+    const svg = road.querySelector("svg"), grid = road.querySelector(".rnodes"), nodes = [...road.querySelectorAll(".rnode")];
+    const cards = [...road.parentElement.querySelectorAll(".rdetails .rcard")];
     const paths = ["r-base", "r-inner", "r-dash", "r-prog"].map((k) => svg.querySelector("." + k));
-    const trav = svg.querySelector(".trav"), end = road.querySelector(".rend");
+    const trav = svg.querySelector(".trav");
     const staticMode = location.search.includes("static") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let L = 0, pts = [];
+    let L = 0, pos = [];
+
+    const select = (i) => {
+      nodes.forEach((n, k) => { n.classList.toggle("sel", k === i); n.setAttribute("aria-pressed", k === i); });
+      cards.forEach((c, k) => { c.hidden = k !== i; });
+    };
+    nodes.forEach((n, i) => n.addEventListener("click", () => select(i)));
+    select(+road.dataset.cur || 0);
 
     const build = () => {
-      const W = road.clientWidth, H = road.offsetHeight, mobile = W < 820;
-      const A = mobile ? 0 : Math.min(110, W * 0.07), cx = mobile ? 30 : W / 2;
+      const W = road.clientWidth, cols = W < 520 ? 2 : W < 860 ? 3 : 4;
+      grid.style.setProperty("--cols", cols);
+      nodes.forEach((n, i) => { const r = Math.floor(i / cols), k = i % cols; n.style.gridRow = r + 1; n.style.gridColumn = r % 2 ? cols - k : k + 1; });
+      const H = road.offsetHeight, rr = road.getBoundingClientRect();
       svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      pts = stops.map((st, i) => ({ x: mobile ? cx : cx + (i % 2 === 0 ? -A : A), y: st.offsetTop + st.offsetHeight / 2 }));
-      stops.forEach((st, i) => { const m = st.querySelector(".rmark"); m.style.left = pts[i].x + "px"; m.style.top = pts[i].y - st.offsetTop + "px"; });
-      const first = pts[0], last = pts[pts.length - 1], y0 = Math.max(10, first.y - 120), y1 = last.y + 150;
-      let d = `M ${first.x} ${y0} L ${first.x} ${first.y}`;
-      for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2; d += ` C ${a.x} ${my}, ${b.x} ${my}, ${b.x} ${b.y}`; }
-      d += ` L ${last.x} ${y1}`;
+      const pts = nodes.map((n) => { const b = n.querySelector(".rb").getBoundingClientRect(); return { x: b.left - rr.left + b.width / 2, y: b.top - rr.top + b.height / 2 }; });
+      const T = W / (2 * cols) * 1.05 + 4, first = pts[0], last = pts[pts.length - 1];
+      let d = `M ${first.x - 50} ${first.y} L ${first.x} ${first.y}`;
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i];
+        if (Math.abs(a.y - b.y) < 4) { const dx = b.x - a.x, w = (i % 2 ? 1 : -1) * 15; d += ` C ${a.x + dx * 0.33} ${a.y + w}, ${a.x + dx * 0.66} ${b.y - w}, ${b.x} ${b.y}`; }
+        else { const out = (a.x > W / 2 ? 1 : -1) * T; d += ` C ${a.x + out} ${a.y}, ${b.x + out} ${b.y}, ${b.x} ${b.y}`; }
+      }
+      const lastRow = Math.floor((pts.length - 1) / cols);
+      d += ` L ${last.x + (lastRow % 2 ? -50 : 50)} ${last.y}`;
       paths.forEach((p) => p.setAttribute("d", d));
-      L = paths[3].getTotalLength();
-      paths[3].style.strokeDasharray = L;
-      end.style.left = last.x + "px"; end.style.top = y1 + "px";
+      L = paths[3].getTotalLength(); paths[3].style.strokeDasharray = L;
+      pos = pts.map((p) => { let best = 0, bd = 1e12; for (let l = 0; l <= L; l += 3) { const q = paths[3].getPointAtLength(l), dd = (q.x - p.x) ** 2 + (q.y - p.y) ** 2; if (dd < bd) { bd = dd; best = l; } } return best; });
       update();
     };
 
     const update = () => {
       if (!L) return;
       const top = road.getBoundingClientRect().top + scrollY;
-      let p = staticMode ? 1 : (scrollY + innerHeight * 0.62 - top) / road.offsetHeight;
+      let p = staticMode ? 1 : (scrollY + innerHeight * 0.7 - top) / road.offsetHeight;
       p = Math.max(0, Math.min(1, p));
       paths[3].style.strokeDashoffset = L * (1 - p);
       const pt = paths[3].getPointAtLength(L * p);
       trav.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-      stops.forEach((st, i) => st.classList.toggle("on", pts[i] && pt.y >= pts[i].y - 4));
-      end.classList.toggle("on", p > 0.985);
+      nodes.forEach((n, i) => n.classList.toggle("on", L * p >= pos[i] - 3));
     };
 
     build();
@@ -399,13 +407,6 @@ function setupNav() {
     addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
     addEventListener("resize", () => { if (innerWidth > 900) set(false); });
   }
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest(".rmore");
-    if (!b) return;
-    const card = b.closest(".rcard"), open = card.classList.toggle("open");
-    b.setAttribute("aria-expanded", open);
-    b.querySelector("span").textContent = open ? "Show less" : "Read more";
-  });
 }
 
 /* Background network, cursor spotlight, parallax, nav glide, magnetic buttons */
@@ -467,8 +468,8 @@ function setupFx() {
       if (hr.bottom > 0 && hr.top < innerHeight) {
         const px = (ev.clientX / innerWidth - .5), py = (ev.clientY / innerHeight - .5);
         hero.style.setProperty("--px", px.toFixed(3)); hero.style.setProperty("--py", py.toFixed(3));
-        const hp = hero.querySelector(".hero-panel"), pr = hp.getBoundingClientRect();
-        hp.style.setProperty("--mx", ev.clientX - pr.left + "px"); hp.style.setProperty("--my", ev.clientY - pr.top + "px");
+        const hp = hero.querySelector(".hero-panel");
+        if (hp) { const pr = hp.getBoundingClientRect(); hp.style.setProperty("--mx", ev.clientX - pr.left + "px"); hp.style.setProperty("--my", ev.clientY - pr.top + "px"); }
       }
     });
   }, { passive: true });
