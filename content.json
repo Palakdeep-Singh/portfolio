@@ -88,7 +88,7 @@
           "tint": "sky"
         },
         {
-          "title": "StockAgent",
+          "title": "STEN",
           "kind": "AI agents · Market analytics",
           "desc": "A BSE stock analysis platform. A LangGraph pipeline of agents covers technicals, fundamentals, news, forecasts, risk and a bull-versus-bear debate, and a C++ tick engine checks the agents' plan against every incoming price tick. It reports analytics, not buy or sell advice.",
           "stats": [
@@ -101,6 +101,7 @@
             "Default data is 15-minute delayed; the Angel One live-feed path is built and verified against simulated ticks only"
           ],
           "tags": ["Python", "FastAPI", "LangGraph", "LightGBM", "C++", "WebSocket"],
+          "link": "https://github.com/Palakdeep-Singh/STEN",
           "note": "Runs locally",
           "tint": "rose"
         },
@@ -637,7 +638,7 @@
         {
           "when": "Late 2026",
           "kind": "Project",
-          "title": "BizPilot and StockAgent",
+          "title": "BizPilot and STEN",
           "tint": "mint",
           "text": "Two AI-agent products: a cash-flow operator for small businesses and a BSE stock analysis platform with a C++ tick engine.",
           "stats": [
@@ -646,7 +647,7 @@
           ],
           "points": [
             "BizPilot forecasts cash 13 weeks ahead and drafts reminders and bill holds that wait for the owner's approval",
-            "StockAgent runs a LangGraph pipeline (technicals, fundamentals, news, forecasts, risk, debate) and a C++ engine that checks its plan on every tick",
+            "STEN runs a LangGraph pipeline (technicals, fundamentals, news, forecasts, risk, debate) and a C++ engine that checks its plan on every tick",
             "Both are built and tested on sample or delayed data and say so; neither has been validated with real customers or a live market yet"
           ],
           "tags": ["LangGraph", "Python", "C++", "FastAPI", "Groq"]
