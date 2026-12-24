@@ -173,6 +173,22 @@ setTimeout(() => $("intro").classList.add("gone"), STATIC || FORCE_P !== null ? 
 /* =====================================================================
    COMMS (assistant)
    ===================================================================== */
+/* Reveal a reply word by word, like ChatGPT / Claude. */
+function streamText(el, text, onTick) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; onTick && onTick(); return Promise.resolve(); }
+  const parts = text.match(/\s*\S+/g) || [text], base = Math.max(14, 36 - parts.length / 10);
+  let i = 0, out = "";
+  el.textContent = ""; el.classList.add("streaming");
+  return new Promise((done) => {
+    const tick = () => {
+      const w = parts[i++]; out += w; el.textContent = out; onTick && onTick();
+      if (i >= parts.length) { el.classList.remove("streaming"); return done(); }
+      setTimeout(tick, base + Math.random() * 22 + (/[.!?:]\s*$/.test(w) ? 150 : /[,;]$/.test(w) ? 60 : 0) + (/\n/.test(parts[i]) ? 90 : 0));
+    };
+    tick();
+  });
+}
+
 {
   const box = $("comms"), log = $("log"), input = $("commsInput"), hist = [];
   const open = () => { box.hidden = false; input.focus(); }, close = () => { box.hidden = true; };
@@ -189,8 +205,9 @@ setTimeout(() => $("intro").classList.add("gone"), STATIC || FORCE_P !== null ? 
     const w = add("Receiving…", "bot");
     try {
       const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, history: hist.slice(-6) }) });
-      const d = await r.json(); w.textContent = d.reply || "Signal lost. Try again.";
-      hist.push({ role: "user", content: q }, { role: "assistant", content: w.textContent });
+      const d = await r.json(), reply = d.reply || "Signal lost. Try again.";
+      hist.push({ role: "user", content: q }, { role: "assistant", content: reply });
+      await streamText(w, reply, () => { log.scrollTop = log.scrollHeight; });
     } catch { w.textContent = "Signal lost. Try again."; }
     log.scrollTop = log.scrollHeight;
   }

@@ -1067,3 +1067,7 @@ html,body{max-width:100%;overflow-x:hidden}
   .hroad .r-base{stroke-width:20}.hroad .r-inner{stroke-width:15}.hroad .r-prog{stroke-width:5}
   .rdetails .rcard{padding:24px 20px;border-radius:22px}
 }
+
+/* streaming caret for assistant replies */
+.m.streaming::after{content:"";display:inline-block;width:7px;height:15px;margin-left:2px;vertical-align:-2px;background:var(--blue);border-radius:1px;animation:cblink 1s steps(1) infinite}
+@keyframes cblink{50%{opacity:0}}

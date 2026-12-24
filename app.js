@@ -384,8 +384,9 @@ function setupChat(c) {
       const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: q, history: history.slice(-6) }) });
       const data = await r.json();
       typing.classList.remove("typing");
-      typing.textContent = data.reply || "Sorry, something went wrong.";
-      history.push({ role: "user", content: q }, { role: "assistant", content: typing.textContent });
+      const reply = data.reply || "Sorry, something went wrong.";
+      history.push({ role: "user", content: q }, { role: "assistant", content: reply });
+      await streamText(typing, reply, () => { msgs.scrollTop = msgs.scrollHeight; });
     } catch {
       typing.classList.remove("typing");
       typing.textContent = `I couldn't reach the assistant. You can email ${c.email}.`;
@@ -393,6 +394,22 @@ function setupChat(c) {
     msgs.scrollTop = msgs.scrollHeight;
   }
   $("chatForm").addEventListener("submit", (e) => { e.preventDefault(); send(input.value); });
+}
+
+/* Reveal a reply word by word, like ChatGPT / Claude. */
+function streamText(el, text, onTick) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { el.textContent = text; onTick && onTick(); return Promise.resolve(); }
+  const parts = text.match(/\s*\S+/g) || [text], base = Math.max(14, 36 - parts.length / 10);
+  let i = 0, out = "";
+  el.textContent = ""; el.classList.add("streaming");
+  return new Promise((done) => {
+    const tick = () => {
+      const w = parts[i++]; out += w; el.textContent = out; onTick && onTick();
+      if (i >= parts.length) { el.classList.remove("streaming"); return done(); }
+      setTimeout(tick, base + Math.random() * 22 + (/[.!?:]\s*$/.test(w) ? 150 : /[,;]$/.test(w) ? 60 : 0) + (/\n/.test(parts[i]) ? 90 : 0));
+    };
+    tick();
+  });
 }
 
 init();

@@ -194,3 +194,6 @@ details[open] .plus{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.grain,.brand i,.scrollhint i{animation:none}.rv{opacity:1;transform:none;filter:none}}
 
 body.nogl{background:radial-gradient(ellipse at 70% 40%,#0b1a33,#000 70%)}
+
+.msg.streaming::after{content:"";display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:var(--acc);animation:cblink 1s steps(1) infinite}
+@keyframes cblink{50%{opacity:0}}
