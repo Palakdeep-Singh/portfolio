@@ -1075,3 +1075,13 @@ html,body{max-width:100%;overflow-x:hidden}
 /* no flash of empty page: hero copy is in the HTML; parts filled by JS fade in once ready */
 .js:not(.ready) #navLinks,.js:not(.ready) #railL,.js:not(.ready) #railR,.js:not(.ready) .hero-art,.js:not(.ready) #heroLinks,.js:not(.ready) #heroStats,.js:not(.ready) #marquee,.js:not(.ready) #bento,.js:not(.ready) #sections{opacity:0;visibility:hidden}
 #navLinks,#railL,#railR,.hero-art,#heroLinks,#heroStats,#marquee,#bento{transition:opacity .35s ease}
+
+/* =====================================================================
+   v9: performance - no blurred glows, no backdrop blur, no canvas
+   ===================================================================== */
+.sidefx,.bgfx,.orb,.hero-art::before{display:none!important}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;will-change:auto!important}
+.nav{background:rgba(255,255,255,.96)}
+.profile,.chip{background:#fff}
+.profile{transform:none;transition:none}
+.hero-panel::before{display:none}
