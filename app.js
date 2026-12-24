@@ -118,7 +118,7 @@ const RENDERERS = {
 const activeSections = (c) => (c.sections || []).filter((s) => s.enabled !== false && RENDERERS[s.type]);
 
 async function init() {
-  const c = await (await fetch("content.json")).json();
+  const c = await (window.__content || fetch("content.json").then((r) => r.json()));
   const secs = activeSections(c);
 
   document.title = `${c.name} · ${c.role}`;
